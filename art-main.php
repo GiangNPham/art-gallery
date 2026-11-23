@@ -41,12 +41,12 @@ $total = (int) $countStmt->get_result()->fetch_assoc()['total'];
 $pageCount = max(1, (int) ceil($total / $pageSize));
 if ($page > $pageCount) $page = $pageCount;
 $offset = ($page - 1) * $pageSize;
-$sql = 'SELECT p.PaintingID, p.ImageFileName, p.Title, p.YearOfWork, a.FirstName, a.LastName
+$sql = 'SELECT p.PaintingID, p.ArtistID, p.ImageFileName, p.Title, p.YearOfWork, a.FirstName, a.LastName
     ' . $where . ' ORDER BY ' . $orderBy . ' LIMIT ? OFFSET ?';
 $stmt = $db->prepare($sql);
 $stmt->bind_param('iissiiii', $artistId, $artistId, $title, $title, $year, $year, $pageSize, $offset);
 $stmt->execute();
-$paintings = $stmt->get_result();
+$paintings = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $pageUrl = static function (int $number) use ($artist, $title, $yearText, $sortKey, $direction): string {
     return 'art-main.php?' . http_build_query([
         'id' => $artist ?? '', 'title' => $title, 'year' => $yearText,
@@ -54,18 +54,23 @@ $pageUrl = static function (int $number) use ($artist, $title, $yearText, $sortK
     ]);
 };
 
-//added for task8 to select paintings to put in the carousel
-$featured = $db->query('SELECT p.PaintingID, p.ImageFileName, p.Title, a.FirstName, a.LastName
-    FROM Paintings p LEFT JOIN Artists a ON p.ArtistID = a.ArtistID ORDER BY RAND() LIMIT 12')->fetch_all(MYSQLI_ASSOC);
+// Keep the carousel in sync with the filtered, sorted gallery page.
+$featured = $paintings;
 
 
-art_header('Art Gallery');
+art_header('Art Collection');
 ?>
+
+<section class="collection-intro" aria-label="About the collection">
+    <p>Discover the collection through the artists, ideas, and moments that shaped it.</p>
+    <p>Explore paintings across different eras and artistic traditions. Browse the works below, or use the filters to find an artist, a title, or a year.</p>
+    <a class="text-link" href="collection-summary.php">Explore the collection summary</a>
+</section>
 
 <?php if ($featured): ?>
 <link rel="stylesheet" href="assets/carousel.css">
 <section class="carousel" aria-roledescription="carousel" aria-label="Featured paintings">
-    <h2>Featured paintings</h2>
+    <h2>From your results</h2>
     <div class="carousel-frame">
         <button type="button" class="carousel-btn carousel-prev" aria-label="Previous paintings">&#10094;</button>
         <div class="carousel-viewport">
@@ -74,8 +79,9 @@ art_header('Art Gallery');
                     <li class="carousel-item">
                         <a href="art-detail.php?id=<?= (int) $item['PaintingID'] ?>">
                             <img src="<?= art_h(art_image($item['ImageFileName'])) ?>" alt="<?= art_h($item['Title']) ?>" loading="lazy">
-                            <span class="carousel-caption"><?= art_h($item['Title']) ?><small><?= art_h(art_artist($item)) ?></small></span>
+                            <span class="carousel-caption"><?= art_h($item['Title']) ?></span>
                         </a>
+                        <small class="carousel-artist"><?= art_artist_link($item) ?></small>
                     </li>
                 <?php endforeach; ?>
             </ul>
@@ -88,8 +94,10 @@ art_header('Art Gallery');
 <?php endif; ?>
 
 
-
-<form class="filters" method="get" action="art-main.php">
+<div class="collection-layout">
+<aside class="collection-sidebar" aria-labelledby="filter-heading">
+<h2 id="filter-heading">Filter by</h2>
+<form class="filters collection-filters" method="get" action="art-main.php">
     <label for="artist">Artist:
         <select id="artist" name="id">
             <option value="">All artists</option>
@@ -105,38 +113,31 @@ art_header('Art Gallery');
     </div>
     <label for="year">Year: <input id="year" name="year" type="number" min="1" max="9999" value="<?= art_h($yearText) ?>" placeholder="All years"></label>
     <?php art_sort_controls($sortOptions, $sortKey, $direction); ?>
-    <button type="submit">Apply</button><a href="art-main.php">Clear</a>
+    <button type="submit">Apply filters</button><a href="art-main.php">Reset filters</a>
 </form>
-<p>Showing <strong><?= $total ? number_format($offset + 1) . '–' . number_format($offset + $paintings->num_rows) : '0' ?></strong> of <strong><?= number_format($total) ?></strong> paintings</p>
-<div class="table-scroll" role="region" aria-label="Collection table" tabindex="0">
-<table class="paintings-table">
-    <thead>
-        <tr>
-            <th>Image</th>
-            <th>Title</th>
-            <th>Artist</th>
-            <th>Year</th>
-            <?php if (art_is_admin()): ?><th>Update</th><th>Delete</th><?php endif; ?>
-        </tr>
-    </thead>
-    <tbody>
-        <?php foreach ($paintings as $painting): ?>
-            <tr data-painting-id="<?= (int) $painting['PaintingID'] ?>">
-                <td><a href="art-detail.php?id=<?= (int) $painting['PaintingID'] ?>"><img src="<?= art_h(art_image($painting['ImageFileName'])) ?>" alt="<?= art_h($painting['Title']) ?>" width="80" height="80" loading="lazy"></a></td>
-                <td><a href="art-detail.php?id=<?= (int) $painting['PaintingID'] ?>"><?= art_h($painting['Title']) ?></a></td>
-                <td><?= art_h(art_artist($painting)) ?></td>
-                <td><?= (int) $painting['YearOfWork'] ?: '' ?></td>
-                <?php if (art_is_admin()): ?><td><a href="art-update.php?id=<?= (int) $painting['PaintingID'] ?>">Update</a></td>
-                <td>
-                    <form method="get" action="art-delete.php"><input type="hidden" name="id" value="<?= (int) $painting['PaintingID'] ?>"><button type="submit">Delete</button></form>
-                </td>
-                <?php endif; ?>
-            </tr>
-        <?php endforeach; ?>
-    </tbody>
-</table>
+</aside>
+<section class="collection-results" aria-label="Painting results">
+<div class="results-heading"><h2>Works in the collection</h2>
+<p>Showing <strong><?= $total ? number_format($offset + 1) . '–' . number_format($offset + count($paintings)) : '0' ?></strong> of <strong><?= number_format($total) ?></strong> works</p></div>
+<div class="artwork-grid">
+    <?php foreach ($paintings as $painting): ?>
+    <article class="artwork-card" data-painting-id="<?= (int) $painting['PaintingID'] ?>">
+        <a class="artwork-link" href="art-detail.php?id=<?= (int) $painting['PaintingID'] ?>">
+            <div class="artwork-image"><img src="<?= art_h(art_image($painting['ImageFileName'])) ?>" alt="<?= art_h($painting['Title']) ?>" loading="lazy" width="320" height="320"></div>
+            <h3><?= art_h($painting['Title']) ?></h3>
+        </a>
+        <p class="artwork-artist"><?= art_artist_link($painting) ?></p>
+        <?php if ((int) $painting['YearOfWork']): ?><p class="artwork-year"><?= (int) $painting['YearOfWork'] ?></p><?php endif; ?>
+        <?php if (art_is_admin()): ?>
+        <div class="artwork-actions">
+            <a href="art-update.php?id=<?= (int) $painting['PaintingID'] ?>">Update</a>
+            <form method="get" action="art-delete.php"><input type="hidden" name="id" value="<?= (int) $painting['PaintingID'] ?>"><button type="submit">Delete</button></form>
+        </div>
+        <?php endif; ?>
+    </article>
+    <?php endforeach; ?>
 </div>
-<?php if (!$paintings->num_rows): ?><p>No artworks found.</p><?php endif; ?>
+<?php if (!$paintings): ?><div class="empty-results"><h3>No artworks found.</h3><p>Try another artist, title, or year.</p><a href="art-main.php">Reset filters</a></div><?php endif; ?>
 <?php if ($pageCount > 1): ?>
 <nav class="pagination" aria-label="Painting pages">
     <?php if ($page > 1): ?><a href="<?= art_h($pageUrl($page - 1)) ?>">Previous</a><?php endif; ?>
@@ -144,5 +145,7 @@ art_header('Art Gallery');
     <?php if ($page < $pageCount): ?><a href="<?= art_h($pageUrl($page + 1)) ?>">Next</a><?php endif; ?>
 </nav>
 <?php endif; ?>
+</section>
+</div>
 <script src="assets/title-suggestions.js" defer></script>
 <?php art_footer(); ?>

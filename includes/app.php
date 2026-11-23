@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/text-format.php';
 // The gallery is self-contained so the artwork folder can be copied to htdocs.
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 function art_db(): mysqli
@@ -54,13 +55,14 @@ function art_require_login(): void
         // Task 10: re-check the account on every request, so a role change or a disabled
         // account takes effect immediately instead of waiting for the person to sign out.
         $accountId = (int) $customer['customer_id'];
-        $stmt = art_db()->prepare('SELECT l.Role, l.State, c.FirstName, c.LastName
+        $stmt = art_db()->prepare('SELECT l.Role, l.State, l.UserName, c.FirstName, c.LastName
             FROM CustomerLogon l INNER JOIN Customers c ON c.CustomerID = l.CustomerID WHERE l.CustomerID = ?');
         $stmt->bind_param('i', $accountId);
         $stmt->execute();
         $fresh = $stmt->get_result()->fetch_assoc();
         if ($fresh && (int) $fresh['State'] === 1) {
             $_SESSION['customer']['role'] = $fresh['Role'] === 'admin' ? 'admin' : 'client';
+            $_SESSION['customer']['userid'] = (string) $fresh['UserName'];
             $_SESSION['customer']['first_name'] = (string) $fresh['FirstName'];
             $_SESSION['customer']['last_name'] = (string) $fresh['LastName'];
             return;
@@ -125,6 +127,12 @@ function art_artist(array $row): string
 {
     return trim(($row['FirstName'] ?? '') . ' ' . ($row['LastName'] ?? '')) ?: 'Unknown artist';
 }
+function art_artist_link(array $row): string
+{
+    $name = art_h(art_artist($row));
+    return !empty($row['ArtistID']) && trim(($row['FirstName'] ?? '') . ' ' . ($row['LastName'] ?? '')) !== ''
+        ? '<a href="art-main.php?id=' . (int) $row['ArtistID'] . '">' . $name . '</a>' : $name;
+}
 function art_header(string $title, string $active = 'collection'): void
 {
     art_session();
@@ -134,19 +142,32 @@ function art_header(string $title, string $active = 'collection'): void
     header('X-Content-Type-Options: nosniff');
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1"><title>' . art_h($title)
-        . '</title><link rel="stylesheet" href="assets/gallery.css"></head><body>'
-        . '<h1>' . art_h($title) . '</h1><nav>';
+        . '</title><link rel="stylesheet" href="assets/gallery.css"></head><body><a class="skip-link" href="#main-content">Skip to content</a>'
+        . '<header class="site-header"><a class="site-brand" href="art-main.php">Art Gallery<span>Explore the collection</span></a>'
+        . '<nav aria-label="Main navigation">';
     if ($customer) {
-        echo '<div class="nav-links"><a href="art-main.php">Art Gallery</a> | <a href="artists.php">Artists</a> | <a href="galleries.php">Galleries</a> | <a href="painting-genres.php">Painting genres</a> | <a href="painting-subjects.php">Painting subjects</a> | <a href="eras.php">Eras</a> | <a href="genres.php">Genres</a> | <a href="subjects.php">Subjects</a> | <a href="collection-summary.php">Collection summary</a> | <a href="profile.php">My profile</a>' . (art_is_admin() ? ' | <a href="admin.php">Admin</a>' : '') . '</div>'
-            . '<div class="nav-account">' . (art_is_admin() ? '<form class="logout-form" action="art-add.php" method="get"><button type="submit">ADD artwork</button></form>' : '') . '<span>'
+        $links = [
+            'art-main.php' => 'Collection', 'artists.php' => 'Artists', 'galleries.php' => 'Galleries',
+            'painting-genres.php' => 'Painting genres', 'painting-subjects.php' => 'Painting subjects',
+            'eras.php' => 'Eras', 'genres.php' => 'Genres', 'subjects.php' => 'Subjects',
+            'collection-summary.php' => 'Collection summary', 'profile.php' => 'My profile',
+        ];
+        if (art_is_admin()) $links['admin.php'] = 'Admin';
+        $currentPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
+        echo '<div class="nav-links">';
+        foreach ($links as $url => $label) {
+            echo '<a href="' . art_h($url) . '"' . ($currentPage === $url ? ' aria-current="page"' : '') . '>' . art_h($label) . '</a>';
+        }
+        echo '</div>'
+            . '<div class="nav-account">' . (art_is_admin() ? '<form class="logout-form" action="art-add.php" method="get"><button type="submit">Add artwork</button></form>' : '') . '<span>'
             . art_h($customer['first_name'] . ' ' . $customer['last_name'])
             . ' (' . art_h($customer['userid']) . ')</span>'
             . '<form class="logout-form" action="logout.php" method="post"><input type="hidden" name="csrf" value="' . art_h(art_token()) . '">'
             . '<button type="submit">Sign out</button></form></div>';
     } else {
-        echo '<a href="art-login.php">Customer sign in</a> | <a href="register.php">Register</a>';
+        echo '<div class="nav-links"><a href="art-login.php">Sign in</a><a href="register.php">Create an account</a></div>';
     }
-    echo '</nav><main>';
+    echo '</nav></header><main id="main-content"><div class="page-heading"><p class="eyebrow">Art / Discover</p><h1>' . art_h($title) . '</h1></div>';
     if (isset($_SESSION['flash'])) {
         echo '<div class="notice" role="status">' . art_h($_SESSION['flash']) . '</div>';
         unset($_SESSION['flash']);
@@ -154,7 +175,7 @@ function art_header(string $title, string $active = 'collection'): void
 }
 function art_footer(): void
 {
-    echo '</main></body></html>';
+    echo '</main><footer class="site-footer"><span>Art Gallery</span><span>A place to discover art.</span></footer></body></html>';
 }
 function art_error(int $code, string $title, string $message): never
 {

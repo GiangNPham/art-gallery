@@ -6,6 +6,7 @@ function check(bool $condition, string $message): void {
     echo 'PASS: '.$message."\n";
 }
 $root=dirname(__DIR__,2);
+check(art_label('  still   life ') === 'Still Life' && art_label('POST-IMPRESSIONISM') === 'Post-Impressionism' && art_label('étude de fleurs') === 'Étude De Fleurs', 'category labels use consistent Unicode title capitalization');
 $data=json_decode(file_get_contents(__DIR__.'/output/results.json'),true,512,JSON_THROW_ON_ERROR);
 check(count($data['artists'])>0 && $data['ready_for_import'], 'saved artists detected and ready for import');
 foreach ($data['artists'] as $a) {
@@ -39,7 +40,7 @@ try {
     file_put_contents($temp.'/input/details.html',$detail);
     $enriched=t9_parse('le-pho','Lê Phổ',$temp.'/input',$temp.'/images');
     $painting=$enriched['paintings'][0];
-    check($painting['genres']===['portrait'] && $painting['medium']==='oil, canvas' && $painting['dimensions']==='60 x 45 cm' && $painting['description']==='Painting description', 'detailed capture merges genres, medium, dimensions and description by source');
+    check($painting['genres']===['Portrait'] && $painting['medium']==='oil, canvas' && $painting['dimensions']==='60 x 45 cm' && $painting['description']==='Painting description', 'detailed capture merges genres, medium, dimensions and description by source');
     check($enriched['biography']==='Biography & text', 'painting description does not overwrite artist biography');
     $single='<link rel="canonical" href="https://www.wikiart.org/en/le-pho/test-1"><h1 itemprop="name">Painting title, not artist</h1><meta name="description" content="Generic search summary"><p itemprop="description">Specific painting &amp; its story.</p><p itemprop="description">Second paragraph: Việt Nam.</p>';
     file_put_contents($temp.'/input/00-painting.html',$single);

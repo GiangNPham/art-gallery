@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/app.php';
+require_once __DIR__ . '/includes/pagination.php';
 art_require_login();
 
 if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true)) {
@@ -7,10 +8,11 @@ if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true)) {
     art_error(405, 'Method not allowed', 'Open eras from the navigation link.');
 }
 
-$eras = art_db()->query('SELECT EraName, EraYears FROM Eras ORDER BY EraName');
+[$eras, $pagination] = art_paginate(art_db(), 'SELECT EraName, EraYears FROM Eras ORDER BY EraName');
 art_header('Eras');
 ?>
 <?php if (art_is_admin()): ?><p><a href="era-add.php">ADD era</a></p><?php endif; ?>
+<?php art_page_summary($pagination, 'eras'); ?>
 <div class="table-scroll" role="region" aria-label="Collection table" tabindex="0">
 <table>
     <thead><tr><th>Name</th><th>Years</th><?php if (art_is_admin()): ?><th>Update</th><th>Delete</th><?php endif; ?></tr></thead>
@@ -26,5 +28,6 @@ art_header('Eras');
     </tbody>
 </table>
 </div>
-<?php if (!$eras->num_rows): ?><p>No eras found.</p><?php endif; ?>
+<?php if (!count($eras)): ?><p>No eras found.</p><?php endif; ?>
+<?php art_page_links($pagination); ?>
 <?php art_footer(); ?>

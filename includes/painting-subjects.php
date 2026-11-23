@@ -28,7 +28,7 @@ function art_subject_options(mysqli $db): array
         $nameCounts = array_count_values(array_map('strval', array_column($rows, 'SubjectName')));
         foreach ($rows as $subject) {
             $id = (int) $subject['SubjectID'];
-            $name = $subject['SubjectName'] ?: 'Unnamed subject';
+            $name = art_label($subject['SubjectName'] ?: 'Unnamed subject');
             $subjects[$id] = $name . (($nameCounts[(string) $subject['SubjectName']] ?? 0) > 1 ? ' (#' . $id . ')' : '');
         }
     } else {

@@ -44,7 +44,7 @@ try {
 if (!$subject) art_error(404, 'Subject not found', 'This subject may have been removed.');
 art_header('Delete subject');
 ?>
-<p><?= art_h($subject['SubjectName']) ?></p>
+<p><?= art_h(art_label($subject['SubjectName'])) ?></p>
 <?php if ($hasLinks): ?>
     <p class="error" role="alert">This subject cannot be deleted while painting-subject links use it. Remove those links from Painting subjects first.</p>
     <p><a href="subjects.php">Back to Subjects</a></p>

@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/app.php';
 require_once __DIR__ . '/includes/list-sort.php';
+require_once __DIR__ . '/includes/pagination.php';
 art_require_login();
 $sortOptions = [
     'name' => ['Last name', 'a.LastName', 'a.FirstName'],
@@ -9,7 +10,7 @@ $sortOptions = [
     'paintings' => ['Painting count', 'PaintingCount', 'a.LastName', 'a.FirstName'],
 ];
 [$orderBy, $sortKey, $direction] = art_list_sort($sortOptions, 'a.ArtistID');
-$artists = art_db()->query('SELECT a.ArtistID, a.FirstName, a.LastName, a.Nationality,
+[$artists, $pagination] = art_paginate(art_db(), 'SELECT a.ArtistID, a.FirstName, a.LastName, a.Nationality,
     a.YearOfBirth, a.YearOfDeath, COUNT(p.PaintingID) AS PaintingCount
     FROM Artists a LEFT JOIN Paintings p ON p.ArtistID = a.ArtistID
     GROUP BY a.ArtistID, a.FirstName, a.LastName, a.Nationality, a.YearOfBirth, a.YearOfDeath
@@ -21,6 +22,7 @@ art_header('Artists');
     <?php art_sort_controls($sortOptions, $sortKey, $direction); ?>
     <button type="submit">Sort</button>
 </form>
+<?php art_page_summary($pagination, 'artists'); ?>
 <div class="table-scroll" role="region" aria-label="Collection table" tabindex="0">
 <table>
     <thead><tr><th>Name</th><th>Nationality</th><th>Born</th><th>Died</th><th>Paintings</th><?php if (art_is_admin()): ?><th>Update</th><th>Delete</th><?php endif; ?></tr></thead>
@@ -39,5 +41,6 @@ art_header('Artists');
     </tbody>
 </table>
 </div>
-<?php if (!$artists->num_rows): ?><p>No artists found.</p><?php endif; ?>
+<?php if (!count($artists)): ?><p>No artists found.</p><?php endif; ?>
+<?php art_page_links($pagination); ?>
 <?php art_footer(); ?>

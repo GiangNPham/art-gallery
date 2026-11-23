@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/includes/text-format.php';
 // Offline only: no HTTP client, remote image loading or JavaScript execution.
 function t9_text(DOMXPath $xpath, string $query, ?DOMNode $context = null): ?string
 {
@@ -69,7 +70,7 @@ function t9_parse(string $slug, string $label, string $input, string $images): a
             if (!$source) continue;
             $info=['genres'=>[], 'description'=>t9_text($x,'.//*[@itemprop="description"]',$entry), 'detail_page'=>basename($page)];
             foreach ($x->query('.//*[@itemprop="genre"]',$entry) as $genre) {
-                $value=trim($genre->textContent);
+                $value=art_label($genre->textContent);
                 if ($value!=='') $info['genres'][]=$value;
             }
             foreach (['medium'=>'Media:', 'dimensions'=>'Dimensions:', 'style'=>'Style:', 'original_title'=>'Original Title:'] as $key=>$heading) {
@@ -188,7 +189,7 @@ function t9_sql(array $artists): string
             $text=$description ? implode("\n",$description) : null;
             $sql .= "UPDATE Paintings SET Medium=COALESCE(NULLIF(TRIM(Medium),''),".t9_sql_value($p['medium'] ?? null)."), Description=COALESCE(NULLIF(TRIM(Description),''),".t9_sql_value($text)."), YearOfWork=COALESCE(NULLIF(YearOfWork,0),".($p['year'] ?? 'NULL').") WHERE PaintingID=@task9_painting;\n";
             foreach (array_unique($p['genres'] ?? []) as $genre) {
-                $g=t9_sql_value($genre);
+                $g=t9_sql_value(art_label($genre));
                 $sql .= "INSERT INTO Genres (GenreName) SELECT $g WHERE NOT EXISTS (SELECT 1 FROM Genres WHERE GenreName=$g);\n";
                 $sql .= "SET @task9_genre=(SELECT GenreID FROM Genres WHERE GenreName=$g ORDER BY GenreID LIMIT 1);\n";
                 $sql .= "INSERT INTO PaintingGenres (PaintingID,GenreID) SELECT @task9_painting,@task9_genre WHERE @task9_painting IS NOT NULL AND NOT EXISTS (SELECT 1 FROM PaintingGenres WHERE PaintingID=@task9_painting AND GenreID=@task9_genre);\n";

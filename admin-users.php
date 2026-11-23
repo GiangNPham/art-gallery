@@ -80,7 +80,7 @@ art_header('User management');
     <label for="q">Search: <input id="q" name="q" value="<?= art_h($search) ?>" maxlength="100" placeholder="user ID, name or email"></label>
     <button type="submit">Search</button><a href="admin-users.php">Clear</a>
 </form>
-<p>Accounts shown <strong><?= number_format($total) ?></strong></p>
+<p>Showing <strong><?= $total ? number_format($offset + 1) . '–' . number_format($offset + count($users)) : '0' ?></strong> of <strong><?= number_format($total) ?></strong> accounts</p>
 <table>
     <thead><tr><th>ID</th><th>User ID</th><th>Name</th><th>Email</th><th>Type</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
     <tbody>
@@ -94,6 +94,7 @@ art_header('User management');
             <td><?= (int) $user['State'] === 1 ? 'Active' : 'Disabled' ?></td>
             <td><?= art_h($user['DateJoined'] ? substr((string) $user['DateJoined'], 0, 10) : '') ?></td>
             <td>
+                <a href="admin-user-update.php?id=<?= $uid ?>">Update details</a>
                 <?php if ($uid === $me): ?>
                     <em>(you)</em>
                 <?php else: ?>

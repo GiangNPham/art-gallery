@@ -13,12 +13,12 @@ if (!$id) art_error(400, 'Choose an artwork', 'Select an artwork title or image 
 $painting = art_painting($id);
 if (!$painting) art_error(404, 'Artwork not found', 'This artwork may have been removed from the collection.');
 
-$stmt = art_db()->prepare('SELECT g.GenreName
+$stmt = art_db()->prepare('SELECT g.GenreID, g.GenreName
     FROM PaintingGenres pg INNER JOIN Genres g ON g.GenreID = pg.GenreID
     WHERE pg.PaintingID = ? ORDER BY g.GenreName');
 $stmt->bind_param('i', $id);
 $stmt->execute();
-$genres = array_column($stmt->get_result()->fetch_all(MYSQLI_ASSOC), 'GenreName');
+$genres = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
 $description = trim(art_text($painting['Description'] ?? ''));
 if ($description === '') $description = trim(art_text($painting['Excerpt'] ?? ''));
@@ -34,7 +34,7 @@ art_header($painting['Title']);
         <h2><?= art_h($painting['Title']) ?></h2>
         <dl>
             <dt>Artist</dt>
-            <dd><?= art_h(art_artist($painting)) ?></dd>
+            <dd><?= art_artist_link($painting) ?></dd>
             <dt>Year</dt>
             <dd><?= (int) $painting['YearOfWork'] ?: 'Unknown' ?></dd>
             <?php if (trim((string) $painting['Medium']) !== ''): ?><dt>Medium</dt>
@@ -44,7 +44,7 @@ art_header($painting['Title']);
                 <dd><?= (int) $painting['Width'] ?: '?' ?> × <?= (int) $painting['Height'] ?: '?' ?></dd>
             <?php endif; ?>
             <?php if ($genres): ?><dt>Genre</dt>
-                <dd><?= art_h(implode(', ', $genres)) ?></dd><?php endif; ?>
+                <dd><?php foreach ($genres as $index => $genre): ?><?= $index ? ', ' : '' ?><a href="genre-detail.php?id=<?= (int) $genre['GenreID'] ?>"><?= art_h(art_label($genre['GenreName'])) ?></a><?php endforeach; ?></dd><?php endif; ?>
             <?php if (art_http_link($wikiLink)): ?><dt>Wiki link</dt>
                 <dd><a href="<?= art_h($wikiLink) ?>">Read more about this artwork</a></dd><?php endif; ?>
             <dt>Painting ID</dt>

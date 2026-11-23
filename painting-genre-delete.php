@@ -58,7 +58,7 @@ try {
 if (!$genre) art_error(404, 'Genre not found', 'This genre may have been removed.');
 art_header('Delete genre');
 ?>
-<p><?= art_h($genre['GenreName']) ?></p>
+<p><?= art_h(art_label($genre['GenreName'])) ?></p>
 <?php if ($error): ?>
     <p class="error" role="alert"><?= art_h($error) ?></p>
     <p><a href="painting-genres.php">Back to Painting genres</a></p>

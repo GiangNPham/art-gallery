@@ -9,7 +9,7 @@ if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD', 'POST'], true)) {
 $db = art_db();
 $customerId = art_customer()['customer_id'];
 
-$stmt = $db->prepare('SELECT c.FirstName, c.LastName, c.Email, c.Phone, c.Address, c.City, c.Country, l.UserName, l.Role, l.DateJoined
+$stmt = $db->prepare('SELECT c.FirstName, c.LastName, c.Email, c.Phone, c.Address, c.City, c.Region, c.Country, c.Postal, l.UserName, l.Role, l.DateJoined
     FROM Customers c INNER JOIN CustomerLogon l ON l.CustomerID = c.CustomerID WHERE c.CustomerID = ?');
 $stmt->bind_param('i', $customerId);
 $stmt->execute();
@@ -20,7 +20,17 @@ $values = [
     'first_name' => (string) $record['FirstName'], 'last_name' => (string) $record['LastName'],
     'email' => (string) $record['Email'], 'phone' => (string) $record['Phone'],
     'address' => (string) $record['Address'], 'city' => (string) $record['City'], 'country' => (string) $record['Country'],
+    'postal' => (string) $record['Postal'], 'region' => (string) $record['Region'],
 ];
+$states = require __DIR__ . '/includes/states.php';
+// Match older abbreviations and retain an existing non-US region.
+foreach ($states as $abbreviation => $state) {
+    if (strcasecmp($values['region'], $abbreviation) === 0 || strcasecmp($values['region'], $state) === 0) {
+        $values['region'] = $state;
+        break;
+    }
+}
+$existingRegion = $values['region'];
 $errors = [];
 $passwordErrors = [];
 
@@ -40,6 +50,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors['phone'] = 'Enter a phone number with at least 7 digits, like 214-555-0123.';
         }
         if (mb_strlen($values['address']) > 255) $errors['address'] = 'Address must be 255 characters or fewer.';
+        if ($values['postal'] !== '' && !preg_match('/\A[A-Za-z0-9][A-Za-z0-9 \-]{0,19}\z/', $values['postal'])) {
+            $errors['postal'] = 'Use up to 20 letters, numbers, spaces or hyphens, or leave it blank.';
+        }
+        if ($values['region'] !== '' && !in_array($values['region'], $states, true) && $values['region'] !== $existingRegion) {
+            $errors['region'] = 'Choose a state from the list, or leave it blank.';
+        }
         foreach (['city', 'country'] as $field) {
             if ($values[$field] !== '' && !preg_match($placePattern, $values[$field])) $errors[$field] = 'Use letters only (up to 100 characters), or leave it blank.';
         }
@@ -48,9 +64,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $phone = $optional($values['phone']);
             $address = $optional($values['address']);
             $city = $optional($values['city']);
+            $region = $optional($values['region']);
             $country = $optional($values['country']);
-            $stmt = $db->prepare('UPDATE Customers SET FirstName = ?, LastName = ?, Email = ?, Phone = ?, Address = ?, City = ?, Country = ? WHERE CustomerID = ?');
-            $stmt->bind_param('sssssssi', $values['first_name'], $values['last_name'], $values['email'], $phone, $address, $city, $country, $customerId);
+            $postal = $optional($values['postal']);
+            $stmt = $db->prepare('UPDATE Customers SET FirstName = ?, LastName = ?, Email = ?, Phone = ?, Address = ?, City = ?, Country = ?, Postal = ?, Region = ? WHERE CustomerID = ?');
+            $stmt->bind_param('sssssssssi', $values['first_name'], $values['last_name'], $values['email'], $phone, $address, $city, $country, $postal, $region, $customerId);
             $stmt->execute();
             $_SESSION['customer']['first_name'] = $values['first_name'];
             $_SESSION['customer']['last_name'] = $values['last_name'];
@@ -112,6 +130,18 @@ Member since: <strong><?= art_h($joined) ?></strong></p>
     <p><label>Phone: <input name="phone" type="tel" value="<?= art_h($values['phone']) ?>" maxlength="25" pattern="[0-9+\(\)\-. ]{7,25}" placeholder="214-555-0123 (optional)"></label><?php profile_error($errors, 'phone'); ?></p>
     <p><label>Address: <input name="address" value="<?= art_h($values['address']) ?>" maxlength="255" placeholder="123 Main St (optional)"></label><?php profile_error($errors, 'address'); ?></p>
     <p><label>City: <input name="city" value="<?= art_h($values['city']) ?>" maxlength="100" placeholder="Dallas (optional)"></label><?php profile_error($errors, 'city'); ?></p>
+    <p><label>State / province:
+        <select name="region" autocomplete="address-level1">
+            <option value="">Select a state (optional)</option>
+            <?php if ($existingRegion !== '' && !in_array($existingRegion, $states, true)): ?>
+                <option value="<?= art_h($existingRegion) ?>" <?= $values['region'] === $existingRegion ? 'selected' : '' ?>><?= art_h($existingRegion) ?> (current)</option>
+            <?php endif; ?>
+            <?php foreach ($states as $state): ?>
+                <option value="<?= art_h($state) ?>" <?= $values['region'] === $state ? 'selected' : '' ?>><?= art_h($state) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </label><?php profile_error($errors, 'region'); ?></p>
+    <p><label>ZIP / postal code: <input name="postal" value="<?= art_h($values['postal']) ?>" maxlength="20" pattern="[A-Za-z0-9][A-Za-z0-9 \-]{0,19}" autocomplete="postal-code" placeholder="75080 (optional)"></label><?php profile_error($errors, 'postal'); ?></p>
     <p><label>Country: <input name="country" value="<?= art_h($values['country']) ?>" maxlength="100" placeholder="United States (optional)"></label><?php profile_error($errors, 'country'); ?></p>
     <button type="submit">Save changes</button>
 </form>

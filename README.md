@@ -4,33 +4,48 @@ An art collection website built with PHP and MySQL. Visitors sign in to explore 
 
 The project also demonstrates offline web scraping: PHP reads locally saved WikiArt pages, extracts artist and painting information, and imports the results into the same gallery.
 
+## Updates — November 23, 2026
+
+- Redesigned the shared layout with white backgrounds, bold headings, orange accents, responsive forms and an artwork card grid.
+- Moved the collection introduction above the carousel. The carousel now follows the current filters, sort order and results page instead of showing random paintings.
+- Restyled gallery, genre and subject detail pages with information panels and artwork cards.
+- Made artist names open their filtered collection and genre names open genre details. Standardized category capitalization, including scraper output, such as `still life` → `Still Life`.
+- Added 20-item pagination and result counts to long lists and related-artwork pages. Removed the repeated Manage genres section from Painting genres and shortened descriptions in the Genres list.
+- Added ZIP/postal code and a state dropdown to My profile. Existing state abbreviations and non-US regions are preserved.
+- Added missing admin editors for galleries, subjects, era names, customer details, artwork dimensions, image replacement, artist/gallery selections, and genre/subject assignments. Existing artist, genre, role and account-status editing was verified.
+- Kept edits within the website's configured database and displayed content. Numeric record IDs remain fixed; counts are calculated; no database migration is required for these updates.
+
+Validation included PHP syntax and whitespace checks, desktop/mobile layout previews, carousel/filter cases, 76 pagination HTTP cases, and 90 admin-edit HTTP checks covering saves, validation, uploads, CSRF protection and client access denial. Temporary test records were removed. Preview checks cover the inspected pages, rather than every browser or platform.
+
 ## Pages
 
 - `galleries.php`: list galleries and their painting counts.
 - `gallery-detail.php`: view a gallery's details and linked paintings.
-- `gallery-add.php`: add a gallery.
+- `gallery-add.php`, `gallery-update.php`: add or update gallery names, location, coordinates and website.
 - `gallery-delete.php`: confirm deletion and block it while paintings reference the gallery.
-- `genres.php`, `genre-add.php`, `genre-delete.php`: genre catalog with names, descriptions, painting counts, add and protected delete pages.
+- `genres.php`, `genre-add.php`, `genre-update.php`, `genre-delete.php`: genre catalog with admin add, update and protected delete pages.
 - `eras.php`: view eras alphabetically by name, with links to details, update and delete.
 - `era-detail.php`: view one era's complete name and year information.
 - `era-add.php`: add an era after validating its name and years and checking for a duplicate name.
-- `era-update.php`: update an era's years while keeping its identifying name unchanged.
+- `era-update.php`: update an era's name and years, with duplicate-name validation.
 - `era-delete.php`: confirm and delete an era.
-- `painting-genres.php`: view paintings with their assigned genres, followed by genre descriptions, painting counts and management links. Genre names open `genre-detail.php`, which returns to Painting genres.
+- `painting-genres.php`: view paginated paintings and assigned genres. Genre names open `genre-detail.php`; admins can update assignments through the artwork editor.
 - `painting-genre-add.php`: add a genre with a unique name and optional description.
 - `painting-genre-delete.php`: confirm deletion; blocks deletion while any existing painting is linked through `PaintingGenres`, including on direct POST requests. Unused stale associations are removed with the genre.
-- `subjects.php`, `subject-detail.php`, `subject-add.php`, `subject-delete.php`: browse subjects and painting counts, view linked paintings, add a named subject, and confirm deletion of an unused subject.
+- `subjects.php`, `subject-detail.php`, `subject-add.php`, `subject-update.php`, `subject-delete.php`: browse subjects and painting counts, view linked paintings, add or rename a subject, and confirm deletion of an unused subject.
 - `painting-subjects.php`: show each linked painting once with its image, title and all assigned subjects. Each subject has its own delete link; new links can be added. Subject names and painting counts are listed separately on `subjects.php`.
 - `painting-subject-add.php`: link a painting to a subject after validating both IDs and checking for a duplicate link.
 - `painting-subject-delete.php`: confirm and remove only the selected painting-subject link.
-- `artists.php`: view artists and their painting counts, with links to add and delete artists.
+- `artists.php`: view artists and painting counts, with admin add, update and delete links.
 - `artist-add.php`: add an artist with a required last name and optional first name, nationality and birth/death years.
 - `artist-delete.php`: confirm deletion; artists with paintings cannot be deleted. The check also runs on submission.
 - `art-login.php`: User ID/password form.
 - `authenticate.php`: checks Lab14 `Customers` and `CustomerLogon`, then opens `art-main.php`.
-- `art-main.php`: basic painting table, artist selection, ADD link and Delete links.
+- `art-main.php`: painting cards and a synchronized carousel, artist/title/year filters, sorting, pagination and admin artwork controls.
 - `art-detail.php`: detailed artwork image, artist, year, medium, dimensions, genre and description.
 - `art-add.php`: title, typed artist name, optional year and an uploaded image.
+- `art-update.php`: update displayed artwork fields, replace an image, and manage genre and subject assignments.
+- `admin-user-update.php`: edit displayed customer details, user ID and joined date; roles and status are managed in `admin-users.php`.
 - `art-delete.php`: confirmation followed by deletion of the selected PaintingID.
 - `logout.php`: Sign out. `index.php` and `artwork.php` open the gallery.
 
@@ -49,22 +64,39 @@ Additional seeded demonstration accounts are `user2/pass2`, `user3/pass3` and `u
 
 | Area | Capability |
 | --- | --- |
-| Collection | Browse, filter, view details, upload and delete paintings |
-| Artists | Browse names and painting counts; add artists; protect artists referenced by paintings from deletion |
-| Galleries | Browse details and linked paintings; add galleries; protect referenced galleries from deletion |
-| Eras | Browse, search, add, update years and delete; era names remain fixed on update |
-| Genres | Browse descriptions and painting counts; add genres; protect genres linked to paintings from deletion |
+| Collection | Browse, filter, view details, upload, update and delete paintings |
+| Artists | Browse names and painting counts; add and update artists; protect artists referenced by paintings from deletion |
+| Galleries | Browse details and linked paintings; add and update galleries; protect referenced galleries from deletion |
+| Eras | Browse, add, update names and years, and delete |
+| Genres | Browse descriptions and painting counts; add and update genres; protect genres linked to paintings from deletion |
 | Subjects | Browse and manage subjects; add or remove individual painting-subject associations |
 | Offline scraping | Extract saved HTML, preview results, export JSON/SQL and import without duplicate records |
 | Form handling | Login sessions, password-hash verification, CSRF tokens, prepared statements and escaped output |
 
 **Task 5.** The gallery uses the viewport meta tag and responsive CSS. On phones, the navigation wraps, the filters stack, and detail pages switch to one column. Scroll wide tables sideways within their own containers.
 
-**Task 6.** Sign in and choose **ADD artwork** to upload a JPEG, PNG, GIF or WebP up to 5 MB. PHP checks the file contents and saves the image under a generated filename in `images/art/works/square-medium/`. The gallery displays the saved image on the listing and detail page. Failed saves roll back and remove partially saved upload files. For the full 5 MB limit, set PHP's `upload_max_filesize` to at least `5M` and `post_max_size` higher, for example `8M`.
+**Task 6.** Sign in as an administrator and choose **ADD artwork** to upload a JPEG, PNG, GIF or WebP up to 5 MB. PHP checks the file contents and saves the image under a generated filename in `images/art/works/square-medium/`. The gallery displays the saved image on the listing and detail page. Failed saves roll back and remove partially saved upload files. For the full 5 MB limit, set PHP's `upload_max_filesize` to at least `5M` and `post_max_size` higher, for example `8M`.
 
-**Task 3.** The painting list on `art-main.php` shows 20 records per page. Previous and Next preserve the selected artist, title, year and sort order. The featured painting carousel above it also has previous and next controls.
+**Task 3.** The painting list on `art-main.php` shows 20 records per page. Previous and Next preserve the selected artist, title, year and sort order. The featured painting carousel above it also has previous and next controls. Artists, galleries, genres, subjects, eras, painting genres, painting subjects, and related paintings on detail pages also show up to 20 items per page, with result ranges and Previous/Next links. Genre descriptions in the list are shortened; open a genre for its full description. Genre administration is available on the Genres page and genre details.
 
 **Task 4.** Type the beginning of a painting title in the gallery's Title filter. JavaScript fetches up to eight matching titles from `title-suggestions.php` and shows a suggestion list. Select one with the mouse or arrow keys and Enter to apply the filter. The endpoint requires a signed-in session and uses a prepared query; typing `%` or `_` searches for those literal characters.
+
+### Admin edit coverage
+
+Update controls use the existing tables in the database selected by `config.php`. They are visible to administrators, and the update routes also enforce the role on GET and POST.
+
+| Website content | Admin can update | Where |
+| --- | --- | --- |
+| Artwork | Title, artist, gallery, year, medium, width, height, description, fallback excerpt, wiki link, replacement image, genre assignments and subject assignments | Artwork details or the gallery's Update link |
+| Artists | First name, last name, nationality, birth year and death year | Artists → Update |
+| Galleries | Name, native name, city, country, latitude, longitude and website | Galleries or gallery details → Update |
+| Genres | Name, description and reference link | Genres or genre details → Update |
+| Subjects | Name | Subjects or subject details → Update |
+| Eras | Name and years | Eras → Update |
+| Customer accounts | User ID, names, email, phone, address, city, state/province, country, ZIP/postal code and joined date | Admin → User management → Update details |
+| Account permissions | Role and enabled status for other accounts | Admin → User management |
+
+Numeric record IDs stay fixed. Painting counts and totals are calculated from relationships. Passwords, automatic modification timestamps, and unused database columns are not exposed as editable display fields. Customers retain access to their own profile form; editing other customers requires an administrator. Artwork changes and category assignments save together in one transaction. Image replacement preserves the original file, which may still be referenced elsewhere.
 
 ## Technology and organization
 
