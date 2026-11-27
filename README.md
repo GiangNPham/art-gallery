@@ -37,6 +37,7 @@ Validation included PHP syntax and whitespace checks, desktop/mobile layout prev
 - `painting-subject-add.php`: link a painting to a subject after validating both IDs and checking for a duplicate link.
 - `painting-subject-delete.php`: confirm and remove only the selected painting-subject link.
 - `artists.php`: view artists and painting counts, with admin add, update and delete links.
+- `artist-detail.php?id=<ArtistID>`: view an artist's available profile information, biography, reference link and paginated collection. Artist names open profiles; painting counts and the Artist filter still open/filter the gallery.
 - `artist-add.php`: add an artist with a required last name and optional first name, nationality and birth/death years.
 - `artist-delete.php`: confirm deletion; artists with paintings cannot be deleted. The check also runs on submission.
 - `art-login.php`: User ID/password form.
@@ -63,6 +64,8 @@ Additional seeded demonstration accounts are `user2/pass2`, `user3/pass3` and `u
 ## Features
 
 Artists, Galleries, Eras, Genres and Subjects support search by name as you type. Searches cover the full list and keep the selected sort order. Search and sort changes begin at page 1. Without JavaScript, use the Search button. Deleting or cancelling a deletion from a list returns to its existing filters, sorting and page; if the last page disappears, the nearest remaining page is shown.
+
+Artist profiles require sign-in and read the existing MySQL `Artists` and `Paintings` tables. They display available nationality, birth/death years, biography and a validated reference link, followed by 20 works per page. The current data has no artist portraits, so portraits are omitted. Administrators can use the existing Update/Delete routes; artists with paintings remain protected from deletion. To demonstrate, open Artists, search for Le Pho or Tran Van Can, select the artist name, then select a painting to open its details.
 
 | Area | Capability |
 | --- | --- |
