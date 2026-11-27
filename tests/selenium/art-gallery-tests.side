@@ -1,0 +1,4475 @@
+{
+  "id": "beab35b2-03bc-4451-a2ae-df924d275b3a",
+  "version": "2.0",
+  "name": "Art Gallery - Selenium Coursework",
+  "url": "http://localhost/artwork/",
+  "tests": [
+    {
+      "id": "fc1c4b36-0f77-46aa-a91f-b903999ae609",
+      "name": "00 - Configuration and admin login",
+      "commands": [
+        {
+          "id": "9e3d8abe-b603-47e1-a409-51f3ac7f6f4c",
+          "comment": "EDIT: active administrator username",
+          "command": "store",
+          "target": "ADMIN_USER",
+          "targets": [],
+          "value": "adminUser"
+        },
+        {
+          "id": "3de50495-07ae-4650-9015-e2de53e673e8",
+          "comment": "EDIT: administrator test password",
+          "command": "store",
+          "target": "ADMIN_PASSWORD",
+          "targets": [],
+          "value": "adminPassword"
+        },
+        {
+          "id": "854c44a4-8484-4bef-bb9c-552af71a8359",
+          "comment": "EDIT if the fixture lives elsewhere",
+          "command": "store",
+          "target": "/absolute/path/test-image.png",
+          "targets": [],
+          "value": "imagePath"
+        },
+        {
+          "id": "253400c6-6f2b-4fdb-abdc-3482530f13f9",
+          "comment": "",
+          "command": "open",
+          "target": "/art-main.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cc0df78c-23c4-4a95-b1dd-7fa8e92c5301",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return !!document.querySelector('form[action=\"logout.php\"]');",
+          "targets": [],
+          "value": "signedIn"
+        },
+        {
+          "id": "cafee359-f0de-4353-bab2-b75edf297af0",
+          "comment": "",
+          "command": "if",
+          "target": "${signedIn}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "58dcbdad-d27f-42a9-b6c1-869bc32e4e68",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action=\"logout.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "831b52e3-c75c-4266-bfcc-267b52300486",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=userid",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4f343b53-0302-4f74-a7b9-6d9f9c29bb10",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a94047b8-6e70-4187-9ebe-42f7f8162477",
+          "comment": "",
+          "command": "open",
+          "target": "/art-login.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f8e37821-c4d9-49a8-8deb-3a29b4211afe",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=userid",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "16ac18c2-8362-4888-8fa2-6c0fe6273681",
+          "comment": "Enter userid",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"userid\\\"]\"); e.value=${adminUser}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d6866ebc-5242-4e4c-a6f9-9760d7c25620",
+          "comment": "Enter password",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"password\\\"]\"); e.value=${adminPassword}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "557e31d1-5f04-4aa7-8736-54418ae5dc48",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action=\"authenticate.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "606fd4c3-a380-4fdb-b3f1-ccd554c903fb",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action=\"logout.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "63a6ef7c-accc-4a0a-bbb3-7e9488a1a256",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return !!document.querySelector('a[href=\"admin.php\"]');",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "8e7af758-4a69-4f78-bea2-7caa6d0badea",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "id": "5ad7bd55-7fa0-40df-95d7-305a5f789d96",
+      "name": "A01 - Add artist",
+      "commands": [
+        {
+          "id": "410bc7e5-9625-4da5-85f5-0a0bc78cc468",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fd1bb17a-45f6-4a42-bf16-cc88c132ca61",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "78136ac2-221e-48b4-a6d0-6c5022422c90",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "b475ba1d-0c3d-4df8-a0e8-a88573238489",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f57c7ee1-4d58-4dd5-aef4-9f853b2fea2c",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9e699fb8-b47c-4ca9-b373-fb1046cfdc9c",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ebdcbf5e-5c32-4af1-93e2-c9f9d126542a",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "69f4f0cc-0d7a-4190-a15e-437da207e83f",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9d6be941-efa0-44e7-a70d-c6877c78c905",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"American\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d86588d6-c1c1-4b75-9b3b-2669ef5c1a4b",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9fdd6dd4-4c11-4e85-b3d3-bd7653415504",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c261307c-f8cc-45ed-a7ca-899aad196033",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "091ff0f0-f484-48ce-8a58-d9739130609c",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "ed6c0b8a-3379-4441-af18-dadc08667bef",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist added."
+        },
+        {
+          "id": "011f29f3-0535-42ff-ab51-69628fb2e3e6",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Collection",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f84592bc-046e-4259-89b5-32d1aa94d228",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "id=artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3fa19748-2629-48e2-8625-1d883d3f9a0e",
+          "comment": "Capture new artist ID without assuming pagination",
+          "command": "executeScript",
+          "target": "const o=Array.from(document.querySelector('#artist').options).find(o=>o.textContent.trim()===${artistName}); if(!o) throw new Error('New artist missing from collection selector'); return o.value;",
+          "targets": [],
+          "value": "artistId"
+        },
+        {
+          "id": "ddfb1926-5b38-4f48-961a-e2513e522e3e",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "02ac989d-9fae-48ca-ae13-c313c5f59173",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ab02fdeb-5e15-470d-bdca-1ec49c3d6300",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=last_name]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "1992850c-2952-439c-b597-45d458ac3d2a",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "${artistName}"
+        },
+        {
+          "id": "93f00ee6-d0c1-4110-a520-17976f2c170d",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=nationality]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "2798e4dd-d248-4882-ae21-5fd7894b8be3",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "American",
+          "evidence": "saved-result"
+        },
+        {
+          "id": "62d2453a-57a8-49b3-8b72-25acb4fd8a6d",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fa760c3a-001e-4cad-be82-1338cfdea81b",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ec1cde4d-18b0-416c-9b4d-c8d695e135f1",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "021706d1-7e11-4249-9745-6bb2493367e0",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "cf08e7fb-3a4a-4df4-ac15-a1f56933c29b",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "927311ad-d647-47b0-9cf2-17d836d6f01f",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist deleted."
+        },
+        {
+          "id": "629cfd0d-a47f-4583-9c3e-99272553f864",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9da988b0-b7d4-439c-9a77-318a8a30591c",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5baa2d02-4e98-4319-91b0-4ba0de3df021",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "51b3c17a-f554-4d02-837b-3f34151cbafe",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist not found"
+        }
+      ]
+    },
+    {
+      "id": "9f1958c4-3134-4ed4-bed3-0a554836114e",
+      "name": "A02 - Update artist",
+      "commands": [
+        {
+          "id": "8c3bf15c-05be-472c-ba20-c9806a7b605b",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "77fec047-0bef-4aa2-97f6-08b4684bb34b",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "1dc8da40-ee18-4364-b753-f078065f5d7f",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "69837f02-1f3f-4e66-801e-a756e113aa9c",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a286c33c-99f7-44d5-bed4-5752bfa3fbbb",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "164a5908-6cc9-4d78-a705-4352452fdf8f",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "95980b67-f422-493e-b699-fbde46236c4a",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2a922134-9958-41e5-8988-8c9cc120d713",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d84ea97c-a399-442e-b393-9fffb4c9648f",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"American\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ef3eb2d3-450b-4c31-bef2-b00751d6af34",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8f3e34e0-9c8a-4992-b564-d8394476dfc4",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7cf36877-1b3c-4e83-8481-fb77b68f5892",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b9cdeed9-dfea-419c-a3a8-1be14569c613",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "86c90233-972d-4a3f-a374-d28f19852ece",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist added."
+        },
+        {
+          "id": "395de3eb-1361-47be-8953-14ffb0a97545",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Collection",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b158ebd8-2e05-41c0-9f72-2480784ef770",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "id=artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "42a22e06-c022-4359-bb80-99d0c1245b28",
+          "comment": "Capture new artist ID without assuming pagination",
+          "command": "executeScript",
+          "target": "const o=Array.from(document.querySelector('#artist').options).find(o=>o.textContent.trim()===${artistName}); if(!o) throw new Error('New artist missing from collection selector'); return o.value;",
+          "targets": [],
+          "value": "artistId"
+        },
+        {
+          "id": "acc5ab2f-eec3-4a4c-ab33-4048d220db00",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2037c17a-7bc3-4876-9a4a-eef120d7368b",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=nationality",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f15a0c5d-e91b-4e87-8932-b410ab93a16d",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"Canadian\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b8a741b8-2232-433a-beb9-792e022842eb",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4d8175a0-af8a-43e2-a52b-7a4d6ba18f28",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6234ac50-687f-414d-a5fc-9337c6266ea5",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "3448ec1b-feaf-44cd-822d-bc2b02cec22d",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist updated."
+        },
+        {
+          "id": "1d8d293d-b676-40c3-81bc-ae1719d7bdf0",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8167d93f-8c09-462a-ab43-27bec3b5de0a",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=nationality",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bd2acf47-eab9-479d-bba5-36ce9917af4a",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=nationality]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "c56e6a31-9b46-423c-93c4-35d5cdc72823",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Canadian",
+          "evidence": "saved-result"
+        },
+        {
+          "id": "27af3a6a-714b-497b-a8cd-5bc3ecab8df8",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "884ad2b3-0a44-470c-818d-d3bf16de22f4",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a3f62583-bb58-43c7-af08-024c9c895110",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a98ffde4-af0f-4cb2-90c3-dd93dcb64de3",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b3d4fccb-82b8-44fb-9185-71d63c2348a9",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "5113a151-09a5-487b-b006-46c952bace42",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist deleted."
+        },
+        {
+          "id": "d9fad634-955b-41a9-800f-9f205bd9e821",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "573000a4-0d8d-4395-8037-7cfbc6cec56a",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "431a0c07-74c7-4e1c-aa87-669052c810ee",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "921c84cf-2d38-4f1f-ae6e-413be1754070",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist not found"
+        }
+      ]
+    },
+    {
+      "id": "9512b952-2bba-4a34-882f-651e490af12a",
+      "name": "A03 - Delete artist",
+      "commands": [
+        {
+          "id": "ff9792e9-cc96-497f-868f-1ccd921d7402",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3f9f1f92-334b-431a-80ee-75ec1a678d04",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "2252c2bd-379c-4ead-8502-361ff7318dc4",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "f8f2b7c9-8efc-4a65-bd2e-784d441c2ebe",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1a5b6fc3-c8ff-4f55-84c9-18f90a827ae0",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fa2d7cab-c8c7-4f56-91a4-ef9e745ea9f3",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8d690df8-0c6c-406d-9866-f8d95808a0aa",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f8719d9d-88e2-4d6f-a9ab-770084605497",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6b7a958e-5b3e-4286-a2d5-c41be444c58b",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"American\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fe8ace5b-fc4a-4332-86c2-a4ad4cf3b5fa",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c0a9ad53-c228-49ff-be5a-8f9a819462cf",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2b2a752b-ece0-40e0-b6f6-8ec88d71f712",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "634b0cf1-73e7-4836-bcc7-a4ab63f7792c",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "de96b7a7-5944-4ce6-8f21-a3f1960b0ae5",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist added."
+        },
+        {
+          "id": "1955a22a-ce88-4338-b338-1b3039b4f11a",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Collection",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c4fc1327-777a-4149-ab29-ff2f116af354",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "id=artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a270d979-0098-4e1f-b6b7-8535402b85c3",
+          "comment": "Capture new artist ID without assuming pagination",
+          "command": "executeScript",
+          "target": "const o=Array.from(document.querySelector('#artist').options).find(o=>o.textContent.trim()===${artistName}); if(!o) throw new Error('New artist missing from collection selector'); return o.value;",
+          "targets": [],
+          "value": "artistId"
+        },
+        {
+          "id": "26fd40bc-2603-43f5-b3f6-f82d06547c31",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d0bb7c9c-69c2-46a2-8497-6ff5cb50a54d",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fbb00dd5-e424-4ce0-abd0-8f49ebc5999f",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "452f8405-edac-404f-be1c-21761d050f5c",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3d9ac031-6920-4026-b794-19fc1d7efe77",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "bb3ef86a-6df6-448a-b592-ee1a8f8f493e",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist deleted.",
+          "evidence": "deletion-confirmation"
+        },
+        {
+          "id": "50f91cf3-5b48-43e8-992e-8a3c01582923",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0a5fe385-3e63-4a88-b084-175c00e37036",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "714c465b-e65b-4c9c-97af-e87e36540f6c",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "5178eb53-bfd2-4fb7-b677-73581b94a57b",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist not found",
+          "evidence": "record-no-longer-exists"
+        }
+      ]
+    },
+    {
+      "id": "f0df8f40-2643-413b-b873-70d1a71bc020",
+      "name": "B01 - Add painting",
+      "commands": [
+        {
+          "id": "9be5bfdb-39db-43e1-9e7c-11ee8a103680",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "529e5a1a-e921-42bb-b77c-9c473ece9bfd",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "ec82e223-c3ec-4743-aeff-3007c3c20075",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "b0c820a2-a399-4355-aff1-e076b48d35b4",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cf93d6aa-db8c-4839-8ef7-3d1348eb917d",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6c7e4354-b70b-48b7-a60e-a387e7441e64",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f82f3504-4763-4a6e-a43e-922f3cf97b87",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "967c5e4b-6aeb-4020-b917-1a99994704a1",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8d2c1c91-606b-42cd-9dbd-8d21a6dc4b0b",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"American\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aaf38ba5-2507-48ce-a4f5-604ea090ba8f",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c602c3ae-6186-4c1c-8ed0-29672574147b",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "909f305d-a869-49a3-a888-61810ae07693",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5fb9c739-dffd-4b9f-bfec-6acf7f2a6969",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "c30ad3ef-cb45-4690-ba42-fb2b5020e43b",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist added."
+        },
+        {
+          "id": "2d8f625c-fd77-4295-a5d3-7ae050d63b57",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Collection",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f3234b26-029e-4b3e-aed9-b6550630773b",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "id=artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d63cecdc-a9c4-4382-949d-ba84b38b55d3",
+          "comment": "Capture new artist ID without assuming pagination",
+          "command": "executeScript",
+          "target": "const o=Array.from(document.querySelector('#artist').options).find(o=>o.textContent.trim()===${artistName}); if(!o) throw new Error('New artist missing from collection selector'); return o.value;",
+          "targets": [],
+          "value": "artistId"
+        },
+        {
+          "id": "b19e1915-f9a8-4ed6-8eeb-6fdfb6383751",
+          "comment": "",
+          "command": "store",
+          "target": "Painting${runId}",
+          "targets": [],
+          "value": "paintingTitle"
+        },
+        {
+          "id": "f07cf0a9-aef7-4ab4-90af-2301104cf909",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action=\"art-add.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b58a6898-8f8f-4cd6-8ad4-7f6498d18c40",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1fe82035-50a8-44a0-9cc9-46946ef13855",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e95df704-aab5-40fa-b18f-422cc34ed944",
+          "comment": "Enter artist",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"artist\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ecda31e2-ade2-4515-9ce4-e07ff4431d46",
+          "comment": "Enter year",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"year\\\"]\"); e.value=\"2020\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fe85a446-e714-4f62-aab5-f96009fb5a2d",
+          "comment": "Upload image; do not replace file selection with JavaScript",
+          "command": "type",
+          "target": "name=image",
+          "targets": [],
+          "value": "${imagePath}"
+        },
+        {
+          "id": "969d7442-caa1-48d9-b062-6da684766520",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=main form[action=\"art-add.php\"] button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6a6f0f02-c3f7-4031-ba1e-356683588cbb",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "240292a3-ab1e-4e0d-b36d-c7acfa9eb70a",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "2dcd7352-8be0-4532-89a5-881c794c54bc",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork added to the collection."
+        },
+        {
+          "id": "838c0629-7055-45c7-be06-f72af6e238c4",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2d0b41f2-fc5d-47fa-a34e-3873edfe2873",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form.collection-filters button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bf1edb2b-6985-4241-bd1e-4a01b16a25a0",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.artwork-grid .artwork-card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "211654d4-86af-4b6b-8ac7-1ddfb62a17e2",
+          "comment": "Capture created painting ID",
+          "command": "executeScript",
+          "target": "const cards=Array.from(document.querySelectorAll('.artwork-grid .artwork-card')).filter(c=>c.querySelector('h3').textContent.trim()===${paintingTitle}); if(cards.length!==1) throw new Error('Expected exactly one test painting'); return cards[0].dataset.paintingId;",
+          "targets": [],
+          "value": "paintingId",
+          "evidence": "painting-in-collection"
+        },
+        {
+          "id": "4e518a03-6d51-4253-9e53-f65bfeffa121",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8b3c5002-4554-4a97-9ddb-a4f1986b710d",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7a8394fb-4b5d-4e02-aea6-994446906316",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=title]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "5f781e4d-6dda-49d1-bfbd-0ed463ae01b1",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "${paintingTitle}"
+        },
+        {
+          "id": "cc1eef4b-c315-416d-9449-4b51773f7107",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=artist_id]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "1a5f51f1-4269-48b2-a481-3d682732a89d",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "${artistId}"
+        },
+        {
+          "id": "e7e4f767-f563-434e-8a57-4a289a23d883",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=year]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "30cf55bf-948b-4f11-9c34-5815d1a805e4",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "2020",
+          "evidence": "saved-result"
+        },
+        {
+          "id": "fd038198-e4ba-47fe-8689-5fc289947ce6",
+          "comment": "",
+          "command": "open",
+          "target": "/art-delete.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3a7959b3-5293-4d53-be17-71411f216973",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3132b1ce-514e-47ef-84ec-7fbbff1befb8",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12e60ef4-dbdb-45f7-a46d-0db3b22ebb33",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6624ac39-b459-46a3-8b7c-2820139833d8",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "bd0bd048-183f-41e3-9871-2f4894cdd5f8",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork deleted from the collection."
+        },
+        {
+          "id": "9f361b27-d892-4427-a1af-413e23de7bd5",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e732c039-b54c-466b-90bc-0a7f04bc4b77",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f6284071-036e-464f-9bc9-579f1f9b057e",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "4db12458-b3ff-4d08-bc81-7090813162aa",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork not found"
+        },
+        {
+          "id": "fad20fa7-ef43-4109-9da1-7c53fdbf948e",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "25a5091f-fcaf-4449-9e42-e346c5dd627f",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "12902f91-cedf-4c53-a3df-cbe33aa0a747",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "57cf88fa-fa3b-492b-9119-13997e3d7305",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e485f92f-2dc7-4595-9f9d-8ccb4abd6b0d",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "0aca6e0a-2a05-4f7a-920f-dc801468f7e6",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist deleted."
+        },
+        {
+          "id": "5912998a-1ee0-47b1-b820-0c9fa2f3d768",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "70256f9f-5314-4bdf-9fe1-a200adc79e3f",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "aecbe567-1470-4cca-aae8-9b4a0289c48d",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "83df2ab6-d717-4bfd-bd7e-e7e7a4a1d45f",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist not found"
+        }
+      ]
+    },
+    {
+      "id": "bc051455-f9eb-4036-a030-dbc4ec2ef841",
+      "name": "B02 - Update painting",
+      "commands": [
+        {
+          "id": "f53283a1-016c-4a16-b9d1-639b092c9974",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "39b0cf6b-8ab0-48ba-8664-5a3f6ef15320",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "5b3b2797-cbc9-4644-abfb-f4c431dc909c",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "6fbcd98d-e56c-43ca-b60f-3123eda906cc",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a5c3fbb5-bf66-45a4-b2e9-d6f4baa60802",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f9ed8e83-4aec-4f81-a4f0-9954fc2a013f",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fe2da89a-da7e-4600-af62-db09e4cb1dc8",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e91956cd-d42c-462e-83d8-3a980d2a6eed",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "88b860df-0f7f-444b-85a0-543f7d32870c",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"American\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09e2d650-c7d2-4d3c-b63f-381296de9f55",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "93e743ea-c6a8-4c24-833c-a52814308da2",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5253f425-61e6-4d6e-9d9e-445ab8865aab",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "906a816a-a241-4240-b8be-40b3730370b8",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "d87debd5-68c5-4939-b1d1-ba339a17dd6e",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist added."
+        },
+        {
+          "id": "b444d56e-7fa1-481a-824c-25ea38e3f736",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Collection",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e059befb-61f3-4f97-bc3a-4e462463ee11",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "id=artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "cc38c338-5b4c-4531-87b5-f34d7e772660",
+          "comment": "Capture new artist ID without assuming pagination",
+          "command": "executeScript",
+          "target": "const o=Array.from(document.querySelector('#artist').options).find(o=>o.textContent.trim()===${artistName}); if(!o) throw new Error('New artist missing from collection selector'); return o.value;",
+          "targets": [],
+          "value": "artistId"
+        },
+        {
+          "id": "b3684e6d-e24f-49a9-af78-6165a3e227e8",
+          "comment": "",
+          "command": "store",
+          "target": "Painting${runId}",
+          "targets": [],
+          "value": "paintingTitle"
+        },
+        {
+          "id": "1023fc12-0bb2-419b-97ab-0db8da6aa8a1",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action=\"art-add.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e3f59609-c1c3-4a0a-8867-add41003a221",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e9c1c7a3-ef7a-4a69-bf77-305ebb5e2d7c",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "14356370-6c40-4479-926f-a22c6462dd7e",
+          "comment": "Enter artist",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"artist\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c45f8ebc-0c8c-404f-bea2-b6bf33e3108b",
+          "comment": "Enter year",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"year\\\"]\"); e.value=\"2020\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1031b158-677c-413e-946f-115aef7007d0",
+          "comment": "Upload image; do not replace file selection with JavaScript",
+          "command": "type",
+          "target": "name=image",
+          "targets": [],
+          "value": "${imagePath}"
+        },
+        {
+          "id": "771e1723-6f88-422c-b819-7d1f8ff063aa",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=main form[action=\"art-add.php\"] button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "652523d8-6e74-419d-a159-d1ecb87cae7e",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3bf63807-592c-4e93-a602-148e57c2a2fc",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "5ad27b16-3d6a-4ac5-a9fd-a26b4d1906c2",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork added to the collection."
+        },
+        {
+          "id": "bcf9b0bb-60bb-4cc7-b4e8-a7f20ca65f31",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "856d224e-c2c6-43c9-a8d6-9ab56451606e",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form.collection-filters button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f64891dc-c3f3-4a07-85e1-ec40680abf2c",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.artwork-grid .artwork-card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bbd03d31-9c00-4011-b459-67448f88e653",
+          "comment": "Capture created painting ID",
+          "command": "executeScript",
+          "target": "const cards=Array.from(document.querySelectorAll('.artwork-grid .artwork-card')).filter(c=>c.querySelector('h3').textContent.trim()===${paintingTitle}); if(cards.length!==1) throw new Error('Expected exactly one test painting'); return cards[0].dataset.paintingId;",
+          "targets": [],
+          "value": "paintingId"
+        },
+        {
+          "id": "fab77631-5c34-4f7f-afdf-574830da88c5",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fffd5125-b177-4efc-86cc-f6a826245cb0",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7fa26dc2-d990-4da9-9e98-d2200fd0e6d1",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=\"Updated${runId}\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b469ef44-e2fa-476b-84ce-e13d969c2533",
+          "comment": "Enter year",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"year\\\"]\"); e.value=\"2021\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6acdbc28-955c-4474-a810-78ba4f72bea0",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"art-update.php\"] button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2aa03e2c-e94a-4c5e-88a9-1c431f6b0bb0",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bbb0b253-aac8-4bf9-b2eb-7485a8b4abaa",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "0f082220-a689-4cc4-a28e-f78e03c5b35f",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork updated."
+        },
+        {
+          "id": "0a7935ed-7324-450d-b938-7f97efd4e2cc",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f5a6c4d6-1109-4a38-ac58-b32d02ef00bc",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "917c3b32-32ad-4975-9be1-63fcd341f9f2",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=title]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "50c90a15-18df-4fb4-831d-a3de47463e9b",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Updated${runId}"
+        },
+        {
+          "id": "d5329a58-a390-4680-86c2-5f8ae3b9d5b4",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=year]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "6d094d9b-242a-4d9e-b94e-55ac7412b627",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "2021",
+          "evidence": "saved-result"
+        },
+        {
+          "id": "be11ab3c-3fb3-4bc9-9652-cddc66902f75",
+          "comment": "",
+          "command": "open",
+          "target": "/art-delete.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1885c10d-74b6-4212-99f4-f33b2ff21e13",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f40e3e25-c194-4a7a-acfe-e086ce1db5f6",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3e6cc396-6b69-48a7-aada-00d1b7767fba",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "80c7ffb2-5b3a-4c83-8ec9-a5c5ecc52fa1",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "2847eac0-ad14-4ffa-8d30-a973fa2221b2",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork deleted from the collection."
+        },
+        {
+          "id": "74de4a2f-0fae-4d09-a170-2ada3dd30014",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1aaa03fc-0230-4093-ad61-49dd1ab644f5",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "78ede82b-7611-4e43-a1bb-b70404cf1864",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "45120f06-d1fc-4315-b652-87a98609d95a",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork not found"
+        },
+        {
+          "id": "c08f73b6-7835-4ca2-9d24-344c0398c373",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a57b8207-164b-4458-a893-061b10fd1cee",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "748c4b7b-f847-4d7e-824a-978d5df3e5da",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c040ae3e-88ec-48f3-a2cc-ee65ed7a6a13",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "49badc1e-6638-40eb-9fcc-d9721930ed1a",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "c2662566-f652-4dd6-a820-2722dc9a32c7",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist deleted."
+        },
+        {
+          "id": "e83fa7c9-ab49-4fbe-8a02-729bb3861b37",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1792c822-ff01-4215-9134-10ec028a5434",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c1fc77be-a01e-4d0c-917e-4233199b1973",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "3f4a3916-0963-4908-ade4-b73da2f8996d",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist not found"
+        }
+      ]
+    },
+    {
+      "id": "be32f51b-9619-4e2a-8cd4-9f0cdfe91d28",
+      "name": "B03 - Delete painting",
+      "commands": [
+        {
+          "id": "c28df825-0ca0-4b7d-b83e-ca159f95e246",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e8490e78-8fd3-48f1-a8c1-5bb0538e0cf5",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "7778a4ca-c5ce-4751-a526-4cffb6eac65f",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "2c289f18-0f1e-4a7d-a4d3-346cb26083ed",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "18c85ab7-ebbe-4baa-9ce6-f0092266526d",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "07e621be-e730-438e-914d-7fc82a093916",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "66378960-9a06-47d2-9116-1e445911daa9",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ab92bd05-22fd-4c69-b7bf-ee12f90f41fc",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f532e104-3484-4e26-81ab-a89db1b8a560",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"American\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "93f732e2-a1c4-468a-80a8-520239aea868",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12d5ce0d-cdae-43f2-983d-911c197a898a",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "53cb7d66-fc6d-4726-9522-b8a07dc7ad22",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "99f91fba-48d0-4a57-ae81-67dcf768cbec",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "14b47310-1f34-4c59-a890-5ee04a83c1af",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist added."
+        },
+        {
+          "id": "1e183bb2-dc77-4624-b625-24d55467bb71",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Collection",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "96f555bd-4e0b-4604-a3bd-1707491fd452",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "id=artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9e10edc0-0c1a-4710-bb95-108397a70619",
+          "comment": "Capture new artist ID without assuming pagination",
+          "command": "executeScript",
+          "target": "const o=Array.from(document.querySelector('#artist').options).find(o=>o.textContent.trim()===${artistName}); if(!o) throw new Error('New artist missing from collection selector'); return o.value;",
+          "targets": [],
+          "value": "artistId"
+        },
+        {
+          "id": "dec27817-cbf7-4cb4-882e-465884710618",
+          "comment": "",
+          "command": "store",
+          "target": "Painting${runId}",
+          "targets": [],
+          "value": "paintingTitle"
+        },
+        {
+          "id": "5a2d84d2-9ac0-4d9c-8709-b979553a891f",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action=\"art-add.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b801082c-19dd-4ab4-9cdd-5452c7ea78d3",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "77e3a6d1-b76b-4d17-ab98-80fe4cc60d56",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b77db45b-cb4e-4f67-a70d-4c3687ba3b4c",
+          "comment": "Enter artist",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"artist\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f3c86aae-5108-48c5-adbb-d29fc837adff",
+          "comment": "Enter year",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"year\\\"]\"); e.value=\"2020\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dcd7d457-ca5a-4970-9c2c-5a27200ec21d",
+          "comment": "Upload image; do not replace file selection with JavaScript",
+          "command": "type",
+          "target": "name=image",
+          "targets": [],
+          "value": "${imagePath}"
+        },
+        {
+          "id": "123dfdf7-2a3f-4165-ac37-1901675d086e",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=main form[action=\"art-add.php\"] button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d2faa1d8-f91c-4352-9586-019557ed01ad",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "45a6b5dd-4174-4e6d-83a3-e9ccba4e30e0",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "865f41c4-a28b-46da-aa78-fb0e35c47fa9",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork added to the collection."
+        },
+        {
+          "id": "d6073700-1620-47f0-b593-ede30346af6a",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b6053890-2a09-460a-a036-6c5476a9773f",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form.collection-filters button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8f5317ef-f3ff-4593-8f38-a264590f3ed0",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.artwork-grid .artwork-card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "609405b0-bf9a-47cf-83f1-d9893ccd22c9",
+          "comment": "Capture created painting ID",
+          "command": "executeScript",
+          "target": "const cards=Array.from(document.querySelectorAll('.artwork-grid .artwork-card')).filter(c=>c.querySelector('h3').textContent.trim()===${paintingTitle}); if(cards.length!==1) throw new Error('Expected exactly one test painting'); return cards[0].dataset.paintingId;",
+          "targets": [],
+          "value": "paintingId"
+        },
+        {
+          "id": "572ad0b2-b37a-4f58-8b31-ce32796a8aff",
+          "comment": "",
+          "command": "open",
+          "target": "/art-delete.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0930c379-be69-442b-aef0-497710c02e65",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d1c95117-7bb7-4d30-9861-ab8056f1fff2",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6583165a-714f-4d2f-be86-bee8a17c2874",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "91afad6f-ac7f-4890-8123-1c6481806fac",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "24b3e18b-76dc-417b-98ed-f4dfb403c783",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork deleted from the collection.",
+          "evidence": "deletion-confirmation"
+        },
+        {
+          "id": "a59cd5ad-05d4-458a-a0cc-b9249d37311a",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2e376f47-ab68-4f6d-be99-21133f428a04",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fb12aa7c-6608-44d9-a3d1-b22e8668c028",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "42ce46b5-451f-4bc9-99a9-a8fd2b4a2cc6",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork not found",
+          "evidence": "record-no-longer-exists"
+        },
+        {
+          "id": "03df5cba-cd9a-4926-ad89-43ab930ae39d",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8ec7b12a-529c-4529-83c9-4d62e347803d",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2591228f-bfa5-4384-95e2-e34d3c42fe58",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b34927fa-eb10-4e5a-91c3-c26d1baf8472",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "42d117d1-64bd-4ae1-b5af-8e32e7da469e",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "49c15071-46a3-460a-b4d0-4a8849a1985f",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist deleted."
+        },
+        {
+          "id": "f3989bee-54df-4114-b45f-5f132f880b98",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d18d8743-4cbf-40d9-ac8d-0ac2dbc81d88",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bff00f56-4992-4b60-8581-664fe913430d",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "9c88f208-1b16-4953-abde-4948e6af354d",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist not found"
+        }
+      ]
+    },
+    {
+      "id": "ea54414a-c980-4a0d-94f4-a6d38df4c4ef",
+      "name": "C01 - Missing artist last name",
+      "commands": [
+        {
+          "id": "4d4d9c90-b4f2-481a-8cee-63746f9e3503",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7b0404db-3707-410a-9bb0-f05e0919253a",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "395e33ba-ac9d-4767-87ab-5e3fb2f1cc71",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "9622b04c-a0da-4a5b-b811-fd23e1428810",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f732ce00-797a-4986-8014-48eb1247ede4",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4106280d-f4f8-4343-b5c2-822b07789d00",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "571bbd0a-613b-48b4-be67-a199c0c1cab3",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f24e366a-09d6-4597-a5f0-af35c4971927",
+          "comment": "Enter first_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"first_name\\\"]\"); e.value=\"InvalidArtist\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4e408c99-ddbc-49c4-ab53-7c6b93643ba1",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eb4c830a-5cfa-455e-a684-4093d4f7bcec",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=last_name]').validity.valueMissing;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "e442c5c8-6d83-4848-ad87-fd7101d0b13b",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "d23e147a-bef1-457e-8f7d-7c2d54575e2b",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return !!document.querySelector('form[action=\"artist-add.php\"]');",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "83839965-f8ef-4982-875b-d228b2b8d7c5",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "true",
+          "evidence": "validation-result"
+        }
+      ]
+    },
+    {
+      "id": "67cb31f8-8447-49f6-8a17-10deafc15e32",
+      "name": "C02 - Death year before birth year",
+      "commands": [
+        {
+          "id": "60a4456e-d3e2-4704-a239-16b577242986",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "10030fd2-5edc-4efa-94d6-f62be1b7f176",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "4010f751-ba9e-4842-94f2-82d83c069f8e",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "20dfb42a-48cc-46cf-83a0-a5e94f263042",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a2c4c579-e9e8-4c5e-820c-b6326a82102c",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e6d11ceb-7860-4496-abd4-d0e494950a5a",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1876f238-93e3-452d-84f3-2a234bd552d6",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "285bc446-da3a-4fb7-ad4b-58d4f3178f4b",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=\"Invalid${runId}\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5e398191-0ddf-4a3a-bcd3-adf64b5f6620",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8dd882fe-54b3-4154-a18a-e126525474ef",
+          "comment": "Enter death",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"death\\\"]\"); e.value=\"1970\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "51d2117f-e689-4fe8-8427-6b65b33b7206",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "faaaf395-d781-4cfb-af82-bd217de24d57",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=death]').validationMessage;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "56bffa5c-676c-4990-8c02-1ff6680af931",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Year of death must be later than year of birth."
+        },
+        {
+          "id": "40384a61-d91c-418d-b75b-ced920ffbc65",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return !!document.querySelector('form[action=\"artist-add.php\"]');",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "7995b449-d644-46d5-aea5-69602d3fe9c6",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "true",
+          "evidence": "validation-result"
+        }
+      ]
+    },
+    {
+      "id": "b074199c-23de-4a82-8f15-d3d72056675c",
+      "name": "C03 - Missing painting image",
+      "commands": [
+        {
+          "id": "a9d1de2d-10ff-4941-97d0-7817cde145cb",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9e4a139-a604-4960-a2d8-adaa03417341",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "97b2d7b0-d7b3-42fd-9acb-357fe5f3068e",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "a703631a-70ae-422d-9d3e-f13c0d3145cb",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e64762ec-6de1-42c8-a2f6-51b5d9bb1004",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "55af1d17-f7b0-4116-802e-90ec31bb5586",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "270b6be1-20b3-466e-8b86-c21876a0bbb1",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0c843f2d-3dcb-4e17-888e-5e1b1a95ad88",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ca50bc04-c975-4aa7-8c98-13849d960b8b",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"American\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3a6bb714-ee9a-4a14-b010-f5aa5da562a4",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b7cae0d5-bbb2-46df-bb33-16a77af5e28f",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e453f5d1-c975-4910-96a0-c9db4622cb02",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "cadcf40a-2105-419b-82ce-f27e537fe8bd",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "97e27432-838c-469e-93b2-f6d06b007fb0",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist added."
+        },
+        {
+          "id": "1dd88b3a-853a-4236-897d-fb98bafbcbf3",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Collection",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1dcd7515-0e8f-41ac-8f94-0cb8a6d7bed7",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "id=artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e3d17351-5c5b-45c3-bff1-ba8c6288cf4a",
+          "comment": "Capture new artist ID without assuming pagination",
+          "command": "executeScript",
+          "target": "const o=Array.from(document.querySelector('#artist').options).find(o=>o.textContent.trim()===${artistName}); if(!o) throw new Error('New artist missing from collection selector'); return o.value;",
+          "targets": [],
+          "value": "artistId"
+        },
+        {
+          "id": "1207c6ca-4be6-4e3c-9543-31fa37588a59",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action=\"art-add.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9c30ac5b-e949-4a94-8399-c68fca79d989",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3002c365-a3e6-4ecf-896f-5f0e4fc4c0d3",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=\"Invalid${runId}\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2fe5b11c-3a63-40c6-9f5a-a2d689d3fefc",
+          "comment": "Enter artist",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"artist\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a5981712-be9c-4cf7-bdc2-edc74dac4a29",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=main form[action=\"art-add.php\"] button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5ca5218e-e45f-4851-9cfc-4d4abb086d35",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=image]').validity.valueMissing;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "5aa5fa44-a123-42ae-9153-717fda6f1176",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "f11d3998-a539-4327-87bc-5f86d9a7d081",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return !!document.querySelector('form[action=\"art-add.php\"]');",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "89ed62e1-7b88-4f41-bc01-883484667019",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "true",
+          "evidence": "validation-result"
+        },
+        {
+          "id": "843ba077-0468-4e8c-b7a7-058547d6f77c",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "babc26fa-52a3-449d-9499-8320d65621ef",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bd4a4b40-4e90-470f-acc8-ab723820d317",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3d0b100e-3ce7-4656-aa33-13a80c541267",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bb34571b-bf50-4ddb-b5ee-69f3d37f1eb1",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "4562f078-0ead-4434-b16b-a4ed63504ca5",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist deleted."
+        },
+        {
+          "id": "46f93075-5fd9-410a-a80a-aae9728688ef",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "abb8b7c3-f81e-4e01-b47f-b34fced56cb5",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b2b6e716-550b-4a53-98dc-1b14b328d2ca",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "55d32076-c3fc-4c75-a81f-1f85c0359752",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist not found"
+        }
+      ]
+    },
+    {
+      "id": "d1e16dd1-e44e-4c64-9f54-0d1d51dbe173",
+      "name": "C04 - Empty painting title on update",
+      "commands": [
+        {
+          "id": "2bd16963-1699-44d5-b52f-556796dc6dc1",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5aed7c88-70f5-4dca-9721-ce7aa4954d6c",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "31ea302f-380f-487e-bc59-a9f8fbcb1ca9",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "d7e755d9-da06-49bf-be32-5ca5156c319a",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1fb08b89-f756-4aba-b8f0-a86d7be511c1",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "19657b87-2766-4b84-b783-3e1f3ef3c890",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "caffce08-25ee-4bd6-8db7-ce4952001cf3",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c3bed11e-789a-4733-a0c8-2f270b99f61f",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e0ded212-f27e-4602-acd1-f07d9ddf0e7b",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"American\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1d2e94f7-7370-4ef8-b8b9-9c8ea1145b40",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6d7d2567-7ff5-4039-8037-f43a53b9eae3",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4561b1d0-45fa-4b3d-9fb9-394b597e24c7",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5d491c35-b85a-42a1-bac8-16fb62b3b02b",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "cfba2fc2-bed5-4090-bf88-c2860e8935ba",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist added."
+        },
+        {
+          "id": "b48ff82c-f1dd-42e5-ba9d-fc77b5fa4633",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Collection",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "82ce751f-fa63-4959-843e-ecfe7343533e",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "id=artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8d24b7d2-d9f7-486f-aa20-f5f88c0e2001",
+          "comment": "Capture new artist ID without assuming pagination",
+          "command": "executeScript",
+          "target": "const o=Array.from(document.querySelector('#artist').options).find(o=>o.textContent.trim()===${artistName}); if(!o) throw new Error('New artist missing from collection selector'); return o.value;",
+          "targets": [],
+          "value": "artistId"
+        },
+        {
+          "id": "9daab5b4-edd6-40f3-9288-9b5c2b65af76",
+          "comment": "",
+          "command": "store",
+          "target": "Painting${runId}",
+          "targets": [],
+          "value": "paintingTitle"
+        },
+        {
+          "id": "ce8a4d03-fce4-4f13-b025-0e8f53c76973",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action=\"art-add.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d69f2a78-7d7a-4ea0-ba3e-92e789e8faa5",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "31ba3915-6f59-4774-9a70-bedd18811b13",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bfc0e558-717e-4dfd-a5d7-b0a9d2b27c8b",
+          "comment": "Enter artist",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"artist\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cd02cf0d-4790-4c0f-8e00-7a8e47503ffc",
+          "comment": "Enter year",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"year\\\"]\"); e.value=\"2020\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5f6179e4-4583-4425-9874-815c7691abb5",
+          "comment": "Upload image; do not replace file selection with JavaScript",
+          "command": "type",
+          "target": "name=image",
+          "targets": [],
+          "value": "${imagePath}"
+        },
+        {
+          "id": "9660ee6d-36a4-416b-bd2b-b1c981127820",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=main form[action=\"art-add.php\"] button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "13bf73cf-d6c0-4a10-b181-9086fb27595d",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "936ab0bb-00ad-4f2a-870a-94fb7907bb9d",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "d6be395b-009f-4588-9916-116973d50e10",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork added to the collection."
+        },
+        {
+          "id": "fe92f4f8-ad5c-405b-8554-347c9b906831",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "313cf1ad-e420-442a-b78f-52f9422541cc",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form.collection-filters button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fc999bcc-6e60-40c3-9a4e-f534254a23e8",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.artwork-grid .artwork-card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "42d0d16e-9e7e-4c5d-bccb-20b6c7c83678",
+          "comment": "Capture created painting ID",
+          "command": "executeScript",
+          "target": "const cards=Array.from(document.querySelectorAll('.artwork-grid .artwork-card')).filter(c=>c.querySelector('h3').textContent.trim()===${paintingTitle}); if(cards.length!==1) throw new Error('Expected exactly one test painting'); return cards[0].dataset.paintingId;",
+          "targets": [],
+          "value": "paintingId"
+        },
+        {
+          "id": "8fa2e1fa-30b8-4be0-bcf9-433c1e8f9b37",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3884af26-85da-4338-abef-119f497fbdb9",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "61432cf6-b16d-4e5c-b301-0cd17b656d4e",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=\"\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8f43a11c-b1ee-4cff-a2b1-37a8f4ee310f",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"art-update.php\"] button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "66303e57-7507-4f4b-ba31-790e9a827b90",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=title]').validity.valueMissing;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "e8580fda-04b1-4e64-9092-768fb1995fad",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "true",
+          "evidence": "invalid-input-blocked"
+        },
+        {
+          "id": "9186be9b-a078-4d57-8905-2d011f831912",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b39bbcaa-dffa-4b38-91a9-21e631cde20c",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9a62705f-bca4-4006-a4a9-ab2439da3e81",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=title]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "c8258ddf-eea0-4770-b470-de07520cc623",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "${paintingTitle}",
+          "evidence": "original-data-preserved"
+        },
+        {
+          "id": "3ac35316-8ea7-400c-ab08-15b828c08662",
+          "comment": "",
+          "command": "open",
+          "target": "/art-delete.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1caf48d6-e35a-40fe-ae2f-08598d4e75eb",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f1fb5bee-4d5c-47d2-b84c-0b8f6ece2afc",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d93e6b20-5a22-4b92-9745-a96d439620a3",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4a01d8b7-e6bf-4a7d-b1b9-d0eb6f6e916d",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "aecb135b-20d8-40a9-a123-31c549359ada",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork deleted from the collection."
+        },
+        {
+          "id": "ab4ac49b-8055-4eb7-987b-3cf499d27bd0",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "56a81662-8bf1-413d-a80d-b2fdf0d674c4",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "589fd3bb-6f61-4296-bddf-4b06cbcd1952",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "b3cb90a9-caf6-43d8-adb9-6225a3801baa",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork not found"
+        },
+        {
+          "id": "851d7bab-d2ab-464c-97c8-35c181985633",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8b392e7c-7f6a-484a-8389-a6a23b089556",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8cbb8c97-faab-42ce-8e4d-5e9bd1aba0f0",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "948e31f9-e89c-4094-a4bc-af4770ae86f5",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "39bfbcba-a0b5-4f64-8570-034ba88cef55",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "d63391b3-74ce-4949-a836-4be4bb668476",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist deleted."
+        },
+        {
+          "id": "880df804-b63d-4027-bcdf-ec4f72860687",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "202f6f82-7ac7-4cb0-a402-7ca29de083ea",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "788e82ae-b277-4301-9fe6-f65c28e69613",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "ebe3ab56-4d16-4660-a806-61dc82542766",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist not found"
+        }
+      ]
+    },
+    {
+      "id": "682251bd-589a-4f92-8ead-9e7485078499",
+      "name": "C05 - Invalid painting year on update",
+      "commands": [
+        {
+          "id": "c6a64f81-994a-4a23-bd0b-734380c4b4e2",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "58f8fe57-5ae7-4162-9c70-9b002408e7ac",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "005e38cb-d330-4265-9589-b98207321833",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "b47b0f28-b5e4-4306-afe8-d4e8014abd91",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ff40a558-7973-4324-948e-cd168cbc34a3",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ca25c5a5-96f3-4f47-b4ab-3eb0d8054a01",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "230bdd2b-32be-433f-9d18-710d1f2c22c4",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2854bce4-3462-4313-915f-b4797cfbd8cc",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "93a088c0-fc73-4907-ab1f-fe95fc77d6b1",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"American\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e413e63e-74da-4782-8014-8c062789b12f",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2bfd6f83-e8d9-4989-8b88-08bc5d2b7cbc",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "097e0325-8594-45d0-9c12-8c19bb4c23a2",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9fbd9fee-b743-4e0b-adb3-fa2f7a03a37d",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "b77361d7-ba54-4b96-a123-63bc043a944f",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist added."
+        },
+        {
+          "id": "b764e77b-3c82-4e2b-b2ef-eaaa164f42a7",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Collection",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fb35e11f-2e2b-401f-9cd7-c239b9eb32af",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "id=artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7a694e71-7805-4185-a93a-60ed823134bd",
+          "comment": "Capture new artist ID without assuming pagination",
+          "command": "executeScript",
+          "target": "const o=Array.from(document.querySelector('#artist').options).find(o=>o.textContent.trim()===${artistName}); if(!o) throw new Error('New artist missing from collection selector'); return o.value;",
+          "targets": [],
+          "value": "artistId"
+        },
+        {
+          "id": "702b779e-aee5-4aa5-ae95-64cedcdc5d28",
+          "comment": "",
+          "command": "store",
+          "target": "Painting${runId}",
+          "targets": [],
+          "value": "paintingTitle"
+        },
+        {
+          "id": "295da716-0e2a-4b3a-8b06-21a78e58df50",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action=\"art-add.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "40cd7c6e-5518-4562-b668-ac397439140b",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8ad13a63-0ad8-4495-8168-09a8db82093f",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fd2122e9-1a0e-468e-9642-7e6c9ec34519",
+          "comment": "Enter artist",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"artist\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2a16d11c-1a5e-4073-a209-6af579cc8dde",
+          "comment": "Enter year",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"year\\\"]\"); e.value=\"2020\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6782e171-9405-41a0-b5dd-926ca12b3fb2",
+          "comment": "Upload image; do not replace file selection with JavaScript",
+          "command": "type",
+          "target": "name=image",
+          "targets": [],
+          "value": "${imagePath}"
+        },
+        {
+          "id": "1c4db7f4-d389-4f1a-b8c0-33b538da2bb6",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=main form[action=\"art-add.php\"] button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "90bf1d38-63f2-4140-a705-7ecf49d83096",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2f251ba8-fe09-4c66-adb8-78688e9e40b5",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "81a5741a-0248-4423-831d-fc4b6be73bd7",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork added to the collection."
+        },
+        {
+          "id": "93028efe-7055-45af-ab10-974419db43a7",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fd8c3ac7-cdf1-41f0-a2bc-f02e11aa8a2e",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form.collection-filters button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d2cb13a1-27cd-4bdb-8e32-e9bb294061a3",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.artwork-grid .artwork-card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b1596def-6210-4de2-a61b-44d58d4809f6",
+          "comment": "Capture created painting ID",
+          "command": "executeScript",
+          "target": "const cards=Array.from(document.querySelectorAll('.artwork-grid .artwork-card')).filter(c=>c.querySelector('h3').textContent.trim()===${paintingTitle}); if(cards.length!==1) throw new Error('Expected exactly one test painting'); return cards[0].dataset.paintingId;",
+          "targets": [],
+          "value": "paintingId"
+        },
+        {
+          "id": "e0e357e3-cbcd-4763-b9fb-a686912c42f0",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2818703b-6ff8-4eea-8a69-41484c6ce884",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "35d5bb41-2f2e-4dd2-be4a-ba3260571bd1",
+          "comment": "Enter year",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"year\\\"]\"); e.value=\"0\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8b484f06-000a-40c6-9c31-7ed7c6e87a2b",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"art-update.php\"] button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5b9a3b3e-a65e-41fc-a348-26a889229ce4",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=year]').validity.patternMismatch;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "eb7c271e-a55f-4d1e-acab-e970a2d088d6",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "true",
+          "evidence": "invalid-input-blocked"
+        },
+        {
+          "id": "0ee1cbbf-1d02-4c1e-b6da-218c62d0b278",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "30b8fe46-3074-4d43-b914-6e8b7ab95626",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f5a3b629-9aeb-4eca-8421-b260d06dbfa5",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=year]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "b6bf16f2-f50d-49b2-acd0-3f761f83f0ff",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "2020",
+          "evidence": "original-data-preserved"
+        },
+        {
+          "id": "fd13ca33-d983-469b-a4ad-3d640b00d7c5",
+          "comment": "",
+          "command": "open",
+          "target": "/art-delete.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "534292b7-ff7e-4add-93e3-646740defd91",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "40da082c-0462-4c94-8e61-3e8f4cc1bb58",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5057dd25-e58b-4356-92bc-60cfed229b11",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d7b2180b-fd13-4e19-9006-9ff9154619bf",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "e3bbedb4-492a-467d-be3d-e207d9eab486",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork deleted from the collection."
+        },
+        {
+          "id": "72ebe57b-03eb-4f14-9e8e-108b90074d0b",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ba2be03f-ac29-4be9-98ca-7571b5eab81d",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "be78f794-9d9f-4481-8644-9af3a4913fd2",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "2b36e028-ac6d-4f15-9cd8-a02b9e70b0d5",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork not found"
+        },
+        {
+          "id": "a53598e1-0172-4448-84c8-9d9365cecddc",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "92df063c-0f3b-4e0f-95c0-c85073831db8",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "53483af3-5241-4cb0-9966-ae01cc58b678",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "31713f14-1937-49fd-b62c-80584473736a",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2afc5290-f0ed-406e-97c6-66d869049cd8",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "a4a6f2e7-34a4-4ef1-9a5c-9bd11be4abad",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist deleted."
+        },
+        {
+          "id": "4389198c-7726-41ec-b6a5-bf3cd5132065",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b5cc8092-f1b5-462d-9dad-b14f2913237b",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0904e60b-0311-43e8-99db-efe39ca8a31d",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "48234140-addb-4223-ac5c-00a08794253b",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist not found"
+        }
+      ]
+    },
+    {
+      "id": "2723c3a3-c3dd-4243-947a-47bc136bc7b5",
+      "name": "C06 - Block artist deletion with painting",
+      "commands": [
+        {
+          "id": "f2d26b77-6564-4bd6-9641-9243f471303d",
+          "comment": "",
+          "command": "run",
+          "target": "00 - Configuration and admin login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "935f2ead-d9e3-4b66-bbe0-71b098c1a8e8",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Date.now().toString()+Math.random().toString(36).slice(2,7);",
+          "targets": [],
+          "value": "runId"
+        },
+        {
+          "id": "9928f880-fe59-439a-a3fd-3f8c9c74f991",
+          "comment": "",
+          "command": "store",
+          "target": "Selenium${runId}",
+          "targets": [],
+          "value": "artistName"
+        },
+        {
+          "id": "dd0aa73b-7251-4f25-807d-1f8d32d2e37f",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Artists",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9c55faac-e7a7-40d7-805d-0023beeccfbf",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e93eeff3-2f51-476b-82b3-180b2a830fdc",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=ADD artist",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9251690f-8181-4a14-8143-3eedc8e44279",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=last_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e30644c8-9d76-495d-ba7c-f0f85ce16b7a",
+          "comment": "Enter last_name",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"last_name\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9993a480-c84a-4da7-af47-cae928069a56",
+          "comment": "Enter nationality",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"nationality\\\"]\"); e.value=\"American\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c67350b3-544e-4776-b0a5-d8c79fef7c34",
+          "comment": "Enter birth",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"birth\\\"]\"); e.value=\"1980\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "61ec5c1d-9282-495d-973d-a8ab7c2e1efc",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[data-chronology-error] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a327304a-452e-4a1d-95ed-69f01ef0ca08",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "59d23599-a546-4f8e-b000-bda30008f634",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "48eb552d-0c6c-4a75-bb9e-8dd64cb538c0",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist added."
+        },
+        {
+          "id": "8d5e2e42-acc1-485a-913e-8eb59174b6e3",
+          "comment": "Click control",
+          "command": "click",
+          "target": "linkText=Collection",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4b5f70ad-ad54-4cbd-b41e-568e6b386507",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "id=artist",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "a8b03e98-6848-489b-a0b9-ff3081a6a48c",
+          "comment": "Capture new artist ID without assuming pagination",
+          "command": "executeScript",
+          "target": "const o=Array.from(document.querySelector('#artist').options).find(o=>o.textContent.trim()===${artistName}); if(!o) throw new Error('New artist missing from collection selector'); return o.value;",
+          "targets": [],
+          "value": "artistId"
+        },
+        {
+          "id": "b9e99d51-de4d-4f2b-bea4-c428ddce95ab",
+          "comment": "",
+          "command": "store",
+          "target": "Painting${runId}",
+          "targets": [],
+          "value": "paintingTitle"
+        },
+        {
+          "id": "9cf6d950-6bec-4d88-a2f0-f2e245dc621c",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action=\"art-add.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a341ad58-b50b-4370-a056-fa77a0c2c1df",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1ec382ed-6f23-44b5-9902-0ef9436148cf",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6e070d8e-28bc-4b14-94b7-3215db1a6846",
+          "comment": "Enter artist",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"artist\\\"]\"); e.value=${artistName}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3a573346-edcf-4e44-9531-a9d07380d9c9",
+          "comment": "Enter year",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"year\\\"]\"); e.value=\"2020\"; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "05ccd45b-5ea0-4037-a855-950593d55e8f",
+          "comment": "Upload image; do not replace file selection with JavaScript",
+          "command": "type",
+          "target": "name=image",
+          "targets": [],
+          "value": "${imagePath}"
+        },
+        {
+          "id": "040d69ed-1ad9-467a-bba5-b14dc1c17c1c",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=main form[action=\"art-add.php\"] button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9b4a8131-37ad-4c6c-a4f1-bd5f32df935c",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4751fc51-c5e1-4ec7-a34e-5082bef0fee2",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "9638baaf-1f39-41be-93f4-1b348d7a1340",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork added to the collection."
+        },
+        {
+          "id": "616943a2-813a-459c-a2ef-ac308ef3ce35",
+          "comment": "Enter title",
+          "command": "executeScript",
+          "target": "const e=document.querySelector(\"[name=\\\"title\\\"]\"); e.value=${paintingTitle}; e.dispatchEvent(new Event('input',{bubbles:true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "15a8dd20-e2c8-496c-ae96-53922bd94ae9",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form.collection-filters button[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "669540cc-3702-4580-b790-89bbd9ca0372",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.artwork-grid .artwork-card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0b6a6b1e-b0e2-470c-bc2a-a07d0fd7aa7f",
+          "comment": "Capture created painting ID",
+          "command": "executeScript",
+          "target": "const cards=Array.from(document.querySelectorAll('.artwork-grid .artwork-card')).filter(c=>c.querySelector('h3').textContent.trim()===${paintingTitle}); if(cards.length!==1) throw new Error('Expected exactly one test painting'); return cards[0].dataset.paintingId;",
+          "targets": [],
+          "value": "paintingId"
+        },
+        {
+          "id": "155c49b0-42e6-4028-86d1-910571796f52",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c85a08eb-647b-4336-9128-a7b5c1f519c3",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=p.error",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6b154a7f-0776-402b-bb82-51120add040f",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('p.error').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "d21060b5-b509-475c-9bc5-3d20103a809a",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "This artist cannot be deleted because they still have paintings in the database. Delete their paintings first.",
+          "evidence": "deletion-blocked"
+        },
+        {
+          "id": "0afaf946-6669-433d-bba3-6b6c520a622b",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return !document.querySelector('main form');",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "ccd1e315-974e-4699-8c2a-f0916d65eff5",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "4da1d29d-f202-4b05-8029-bfe7a4e55a40",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c9fb2705-0819-490b-93b7-45ac8ffc3001",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "name=title",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "98f50107-254c-424a-8e64-d5ce9e42c7be",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('[name=artist_id]').value;",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "4dcc9ac9-23f2-456d-9674-d0662a5e5fec",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "${artistId}",
+          "evidence": "validation-result"
+        },
+        {
+          "id": "34a25d1c-43b0-4d39-b991-92cef3fea0f1",
+          "comment": "",
+          "command": "open",
+          "target": "/art-delete.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "49168889-ee22-49ff-b202-00ec58fb0ccb",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "89a3d623-9d7c-46aa-abf5-d350ad2268cb",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"art-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "64aff87f-83a4-4b08-a015-2567007e349b",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "96a8b76a-3e55-4752-95cf-06bd990cc9a3",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "e06cc525-9d9d-409a-ae06-762554ec7d23",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork deleted from the collection."
+        },
+        {
+          "id": "3f50f7ba-92d7-4c5d-83e7-4960cdc8e08e",
+          "comment": "",
+          "command": "open",
+          "target": "/art-update.php?id=${paintingId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "530ac63d-d490-4a39-ad30-af92e7aaafce",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c818de0f-2579-40cd-b298-19a9151e4400",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "41c577b2-e340-4e20-a4cb-e7da8bff2286",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artwork not found"
+        },
+        {
+          "id": "6de6e826-e995-4a7b-887b-b5068ca515ae",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-delete.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e8eca7ec-cc30-4641-b2e5-de93ace03f88",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "98c4afeb-f348-469e-94f8-21edf7eea80e",
+          "comment": "Click control",
+          "command": "click",
+          "target": "css=form[action^=\"artist-delete.php\"] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "54cc9a19-1858-4117-875f-e1ef1ada73f5",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=.notice",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6fa417b0-deed-419d-a4fe-dd85e1cb2ed1",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('.notice').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "5fb290f6-2fc5-4d4a-a8b6-670a79271f5b",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist deleted."
+        },
+        {
+          "id": "2a106a34-5600-4790-b0e2-8f7d8649ca99",
+          "comment": "",
+          "command": "open",
+          "target": "/artist-update.php?id=${artistId}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "76ee96eb-35f2-4e6b-bc47-7b3acfb74821",
+          "comment": "Wait up to 10 seconds",
+          "command": "waitForElementVisible",
+          "target": "css=main h1",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2f56e619-6cb2-4f02-b55d-a99df41e69aa",
+          "comment": "Read actual result",
+          "command": "executeScript",
+          "target": "return document.querySelector('main h1').textContent.trim();",
+          "targets": [],
+          "value": "actual"
+        },
+        {
+          "id": "22f40f58-cf90-46cc-9aa8-440b7dc6e714",
+          "comment": "Compare actual and expected",
+          "command": "assert",
+          "target": "actual",
+          "targets": [],
+          "value": "Artist not found"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "533ec102-fa45-4e8f-81a6-a3eef99f6302",
+      "name": "All - A then B then C",
+      "persistSession": true,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "5ad7bd55-7fa0-40df-95d7-305a5f789d96",
+        "9f1958c4-3134-4ed4-bed3-0a554836114e",
+        "9512b952-2bba-4a34-882f-651e490af12a",
+        "f0df8f40-2643-413b-b873-70d1a71bc020",
+        "bc051455-f9eb-4036-a030-dbc4ec2ef841",
+        "be32f51b-9619-4e2a-8cd4-9f0cdfe91d28",
+        "ea54414a-c980-4a0d-94f4-a6d38df4c4ef",
+        "67cb31f8-8447-49f6-8a17-10deafc15e32",
+        "b074199c-23de-4a82-8f15-d3d72056675c",
+        "d1e16dd1-e44e-4c64-9f54-0d1d51dbe173",
+        "682251bd-589a-4f92-8ead-9e7485078499",
+        "2723c3a3-c3dd-4243-947a-47bc136bc7b5"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:8000/"
+  ],
+  "plugins": []
+}

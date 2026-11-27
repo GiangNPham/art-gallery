@@ -7,3 +7,7 @@ images/art/works/square-medium/added-*
 # Local development tracking
 scripts/scraping/progress.md
 scripts/scraping/missing.md
+
+# Generated Selenium evidence
+tests/selenium/results/
+tests/selenium/__pycache__/

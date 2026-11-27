@@ -229,7 +229,8 @@ function t9_run(string $input, string $output, string $images): array
     $ready = count($artists) > 0;
     foreach ($artists as $a) if (!$a['name'] || count($a['paintings']) !== 5) $ready=false;
     $data=['generated_at'=>date(DATE_ATOM),'ready_for_import'=>$ready,'issues'=>$issues,'artists'=>$artists];
-    if (file_put_contents($output.'/results.json', json_encode($data, JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)) === false) throw new RuntimeException('Cannot write JSON.');
+    if (file_put_contents($output.'/results.json', json_encode($data, JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)) === false)
+        throw new RuntimeException('Cannot write JSON.');
     $sql = $ready ? t9_sql($artists) : "-- INCOMPLETE INPUT: import blocked. See results.json for missing inputs. No INSERT statements generated.\n";
     if (file_put_contents($output.'/import.sql', $sql) === false) throw new RuntimeException('Cannot write SQL.');
     return $data;
