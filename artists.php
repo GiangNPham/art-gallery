@@ -33,7 +33,7 @@ art_header('Artists');
     <tbody>
     <?php foreach ($artists as $artist): ?>
         <tr data-artist-id="<?= (int) $artist['ArtistID'] ?>">
-            <td><?= art_h(art_artist($artist)) ?></td>
+            <td><?= art_artist_link($artist) ?></td>
             <td><?= art_h($artist['Nationality']) ?></td>
             <td><?= (int) $artist['YearOfBirth'] ?: '' ?></td>
             <td><?= (int) $artist['YearOfDeath'] ?: '' ?></td>

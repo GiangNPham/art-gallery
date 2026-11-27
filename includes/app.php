@@ -132,7 +132,7 @@ function art_artist_link(array $row): string
 {
     $name = art_h(art_artist($row));
     return !empty($row['ArtistID']) && trim(($row['FirstName'] ?? '') . ' ' . ($row['LastName'] ?? '')) !== ''
-        ? '<a href="art-main.php?id=' . (int) $row['ArtistID'] . '">' . $name . '</a>' : $name;
+        ? '<a href="artist-detail.php?id=' . (int) $row['ArtistID'] . '">' . $name . '</a>' : $name;
 }
 function art_header(string $title, string $active = 'collection'): void
 {
@@ -155,6 +155,7 @@ function art_header(string $title, string $active = 'collection'): void
         ];
         if (art_is_admin()) $links['admin.php'] = 'Admin';
         $currentPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
+        if ($currentPage === 'artist-detail.php') $currentPage = 'artists.php';
         echo '<div class="nav-links">';
         foreach ($links as $url => $label) {
             echo '<a href="' . art_h($url) . '"' . ($currentPage === $url ? ' aria-current="page"' : '') . '>' . art_h($label) . '</a>';
