@@ -53,7 +53,7 @@ art_header('Painting subjects');
             <?php else: ?>Missing painting #<?= (int) $painting['PaintingID'] ?><?php endif; ?></td>
             <?php endif; ?>
             <td><a href="subject-detail.php?id=<?= (int) $assignment['SubjectID'] ?>"><?= art_h($subjects[(int) $assignment['SubjectID']] ?? 'Unknown subject #' . (int) $assignment['SubjectID']) ?></a></td>
-            <?php if (art_is_admin()): ?><td><?php if ($painting['Title'] !== null): ?><a href="art-update.php?id=<?= (int) $painting['PaintingID'] ?>">Update subjects</a><?php endif; ?></td><td><a href="painting-subject-delete.php?id=<?= (int) $assignment['PaintingSubjectID'] ?>">Delete</a></td><?php endif; ?>
+            <?php if (art_is_admin()): ?><td><?php if ($painting['Title'] !== null): ?><a href="art-update.php?id=<?= (int) $painting['PaintingID'] ?>">Update subjects</a><?php endif; ?></td><td><a href="painting-subject-delete.php?id=<?= (int) $assignment['PaintingSubjectID'] ?>&amp;return=<?= rawurlencode(art_current_list()) ?>">Delete</a></td><?php endif; ?>
         </tr>
     <?php endforeach; ?>
     <?php endforeach; ?>

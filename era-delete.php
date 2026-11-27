@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/app.php';
 art_require_admin();
+$returnTo = art_return_list('eras.php');
 
 $name = isset($_GET['name']) && is_string($_GET['name']) ? trim($_GET['name']) : '';
 if ($name === '' || mb_strlen($name) > 255) art_error(400, 'Choose an era', 'Use the Delete link beside an era.');
@@ -28,7 +29,7 @@ try {
         }
         $db->commit();
         $_SESSION['flash'] = $era ? 'Era deleted.' : 'That era has already been removed.';
-        header('Location: eras.php', true, 303);
+        header('Location: ' . $returnTo, true, 303);
         exit;
     }
 } catch (Throwable $exception) {
@@ -42,7 +43,8 @@ art_header('Delete era');
 <p><strong><?= art_h($era['EraName']) ?></strong> (<?= art_h($era['EraYears']) ?>)</p>
 <p>Delete this era?</p>
 <form method="post" action="era-delete.php?name=<?= rawurlencode($name) ?>">
-    <input type="hidden" name="csrf" value="<?= art_h(art_token()) ?>">
-    <button type="submit">Delete era</button> <a href="eras.php">Keep era</a>
+    <input type="hidden" name="return" value="<?= art_h($returnTo) ?>">
+        <input type="hidden" name="csrf" value="<?= art_h(art_token()) ?>">
+    <button type="submit">Delete era</button> <a href="<?= art_h($returnTo) ?>">Keep era</a>
 </form>
 <?php art_footer(); ?>

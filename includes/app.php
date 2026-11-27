@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/text-format.php';
+require_once __DIR__ . '/list-state.php';
 // The gallery is self-contained so the artwork folder can be copied to htdocs.
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 function art_db(): mysqli
@@ -148,8 +149,8 @@ function art_header(string $title, string $active = 'collection'): void
     if ($customer) {
         $links = [
             'art-main.php' => 'Collection', 'artists.php' => 'Artists', 'galleries.php' => 'Galleries',
-            'painting-genres.php' => 'Painting genres', 'painting-subjects.php' => 'Painting subjects',
             'eras.php' => 'Eras', 'genres.php' => 'Genres', 'subjects.php' => 'Subjects',
+            'painting-genres.php' => 'Painting genres', 'painting-subjects.php' => 'Painting subjects',
             'collection-summary.php' => 'Collection summary', 'profile.php' => 'My profile',
         ];
         if (art_is_admin()) $links['admin.php'] = 'Admin';

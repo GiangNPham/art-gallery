@@ -131,7 +131,7 @@ art_header('Art Collection');
         <?php if (art_is_admin()): ?>
         <div class="artwork-actions">
             <a href="art-update.php?id=<?= (int) $painting['PaintingID'] ?>">Update</a>
-            <form method="get" action="art-delete.php"><input type="hidden" name="id" value="<?= (int) $painting['PaintingID'] ?>"><button type="submit">Delete</button></form>
+            <form method="get" action="art-delete.php"><input type="hidden" name="return" value="<?= art_h(art_current_list()) ?>"><input type="hidden" name="id" value="<?= (int) $painting['PaintingID'] ?>"><button type="submit">Delete</button></form>
         </div>
         <?php endif; ?>
     </article>

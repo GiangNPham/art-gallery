@@ -15,17 +15,21 @@ $sortOptions = [
     'paintings' => ['Painting count', 'PaintingCount', 's.SubjectName'],
 ];
 [$orderBy, $sortKey, $direction] = art_list_sort($sortOptions, 's.SubjectID');
+[$search, $searchValue] = art_list_search();
 [$subjects, $pagination] = art_paginate($db, 'SELECT s.SubjectID, s.SubjectName, COUNT(DISTINCT p.PaintingID) AS PaintingCount
     FROM Subjects s LEFT JOIN PaintingSubjects ps ON ps.SubjectID = s.SubjectID
     LEFT JOIN Paintings p ON p.PaintingID = ps.PaintingID
-    GROUP BY s.SubjectID, s.SubjectName ORDER BY ' . $orderBy);
+    WHERE s.SubjectName LIKE ? ESCAPE \'!\'
+    GROUP BY s.SubjectID, s.SubjectName ORDER BY ' . $orderBy, 's', [$searchValue]);
 art_header('Subjects');
 ?>
 <?php if (art_is_admin()): ?><p><a href="subject-add.php">ADD subject</a></p><?php endif; ?>
-<form class="filters" method="get" action="subjects.php">
+<form data-live-search class="filters" method="get" action="subjects.php">
+    <?php art_search_control($search); ?>
     <?php art_sort_controls($sortOptions, $sortKey, $direction); ?>
-    <button type="submit">Sort</button>
+    <button type="submit">Search / Sort</button>
 </form>
+<div id="list-results" aria-live="polite">
 <?php art_page_summary($pagination, 'subjects'); ?>
 <div class="table-scroll" role="region" aria-label="Collection table" tabindex="0">
 <table>
@@ -36,7 +40,7 @@ art_header('Subjects');
             <td><?= (int) $subject['SubjectID'] ?></td>
             <td><a href="subject-detail.php?id=<?= (int) $subject['SubjectID'] ?>"><?= art_h(art_label($subject['SubjectName'])) ?></a></td>
             <td><?= (int) $subject['PaintingCount'] ?></td>
-            <?php if (art_is_admin()): ?><td><a href="subject-update.php?id=<?= (int) $subject['SubjectID'] ?>">Update</a></td><td><a href="subject-delete.php?id=<?= (int) $subject['SubjectID'] ?>">Delete</a></td><?php endif; ?>
+            <?php if (art_is_admin()): ?><td><a href="subject-update.php?id=<?= (int) $subject['SubjectID'] ?>">Update</a></td><td><a href="subject-delete.php?id=<?= (int) $subject['SubjectID'] ?>&amp;return=<?= rawurlencode(art_current_list()) ?>">Delete</a></td><?php endif; ?>
         </tr>
     <?php endforeach; ?>
     </tbody>
@@ -44,4 +48,6 @@ art_header('Subjects');
 </div>
 <?php if (!count($subjects)): ?><p>No subjects found.</p><?php endif; ?>
 <?php art_page_links($pagination); ?>
+</div>
+<script src="assets/list-search.js" defer></script>
 <?php art_footer(); ?>

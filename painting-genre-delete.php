@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/app.php';
 art_require_admin();
+$returnTo = art_return_list('painting-genres.php');
 $id = art_id($_GET['id'] ?? null);
 if (!$id) art_error(400, 'Choose a genre', 'Use the Delete link beside a genre on the Painting genres page.');
 if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'POST'], true)) {
@@ -47,7 +48,7 @@ try {
         $db->commit();
         if (!$error) {
             $_SESSION['flash'] = $genre ? 'Genre deleted.' : 'That genre has already been removed.';
-            header('Location: painting-genres.php', true, 303);
+            header('Location: ' . $returnTo, true, 303);
             exit;
         }
     }
@@ -61,12 +62,13 @@ art_header('Delete genre');
 <p><?= art_h(art_label($genre['GenreName'])) ?></p>
 <?php if ($error): ?>
     <p class="error" role="alert"><?= art_h($error) ?></p>
-    <p><a href="painting-genres.php">Back to Painting genres</a></p>
+    <p><a href="<?= art_h($returnTo) ?>">Back to Painting genres</a></p>
 <?php else: ?>
     <p>Delete this genre?</p>
     <form method="post" action="painting-genre-delete.php?id=<?= $id ?>">
+        <input type="hidden" name="return" value="<?= art_h($returnTo) ?>">
         <input type="hidden" name="csrf" value="<?= art_h(art_token()) ?>">
-        <button type="submit">Delete genre</button> <a href="painting-genres.php">Keep genre</a>
+        <button type="submit">Delete genre</button> <a href="<?= art_h($returnTo) ?>">Keep genre</a>
     </form>
 <?php endif; ?>
 <?php art_footer(); ?>

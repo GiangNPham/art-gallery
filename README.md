@@ -62,6 +62,8 @@ Additional seeded demonstration accounts are `user2/pass2`, `user3/pass3` and `u
 
 ## Features
 
+Artists, Galleries, Eras, Genres and Subjects support search by name as you type. Searches cover the full list and keep the selected sort order. Search and sort changes begin at page 1. Without JavaScript, use the Search button. Deleting or cancelling a deletion from a list returns to its existing filters, sorting and page; if the last page disappears, the nearest remaining page is shown.
+
 | Area | Capability |
 | --- | --- |
 | Collection | Browse, filter, view details, upload, update and delete paintings |
@@ -149,7 +151,19 @@ The platform sections below show how to make `php` available in the current term
 
 ## Run on macOS
 
-Start MySQL in XAMPP Manager. In Terminal, open your project folder and run:
+To start XAMPP (Apache and MySQL) from Terminal:
+
+```sh
+sudo /Applications/XAMPP/xamppfiles/xampp start
+```
+
+Enter your Mac login password when prompted. For this project's PHP development server, only MySQL is required; you can start it separately with:
+
+```sh
+sudo /Applications/XAMPP/xamppfiles/xampp startmysql
+```
+
+Then open your project folder in Terminal and run:
 
 ```sh
 cd "/path/to/artwork"

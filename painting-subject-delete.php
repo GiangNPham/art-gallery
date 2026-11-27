@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/painting-subjects.php';
 art_require_admin();
+$returnTo = art_return_list('painting-subjects.php');
 $id = art_id($_GET['id'] ?? null);
 if (!$id) art_error(400, 'Choose a painting subject', 'Use the Delete link beside a painting subject.');
 if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'POST'], true)) {
@@ -26,7 +27,7 @@ try {
         }
         $db->commit();
         $_SESSION['flash'] = $assignment ? 'Painting subject deleted.' : 'That painting subject has already been removed.';
-        header('Location: painting-subjects.php', true, 303);
+        header('Location: ' . $returnTo, true, 303);
         exit;
     }
 } catch (Throwable $exception) {
@@ -45,7 +46,8 @@ art_header('Delete painting subject');
 <p>Remove <strong><?= art_h($subjectLabel) ?></strong> from
     <strong><?= art_h($painting['Title'] ?? 'painting #' . (int) $assignment['PaintingID']) ?></strong>?</p>
 <form method="post" action="painting-subject-delete.php?id=<?= $id ?>">
-    <input type="hidden" name="csrf" value="<?= art_h(art_token()) ?>">
-    <button type="submit">Delete painting subject</button> <a href="painting-subjects.php">Keep painting subject</a>
+    <input type="hidden" name="return" value="<?= art_h($returnTo) ?>">
+        <input type="hidden" name="csrf" value="<?= art_h(art_token()) ?>">
+    <button type="submit">Delete painting subject</button> <a href="<?= art_h($returnTo) ?>">Keep painting subject</a>
 </form>
 <?php art_footer(); ?>

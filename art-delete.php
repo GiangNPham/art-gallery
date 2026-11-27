@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/app.php';
 art_require_admin();
+$returnTo = art_return_list('art-main.php');
 art_session();
 $id = art_id($_GET['id'] ?? null);
 if (!$id) art_error(400, 'Choose an artwork', 'Use the Delete button beside an artwork in the collection.');
@@ -39,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     $_SESSION['flash'] = $painting ? 'Artwork deleted from the collection.' : 'That artwork has already been removed.';
-    header('Location: art-main.php', true, 303);
+    header('Location: ' . $returnTo, true, 303);
     exit;
 }
 $painting = art_painting($id);
@@ -49,7 +50,8 @@ art_header('Delete artwork');
 <p>Delete this artwork?</p>
 <p><img src="<?= art_h(art_image($painting['ImageFileName'])) ?>" alt="<?= art_h($painting['Title']) ?>" width="80" height="80">
     <?= art_h($painting['Title']) ?> by <?= art_h(art_artist($painting)) ?></p>
-<form method="post" action="art-delete.php?id=<?= $id ?>"><input type="hidden" name="csrf" value="<?= art_h(art_token()) ?>">
-    <button type="submit">Delete artwork</button> <a href="art-main.php">Keep artwork</a>
+<form method="post" action="art-delete.php?id=<?= $id ?>"><input type="hidden" name="return" value="<?= art_h($returnTo) ?>">
+        <input type="hidden" name="csrf" value="<?= art_h(art_token()) ?>">
+    <button type="submit">Delete artwork</button> <a href="<?= art_h($returnTo) ?>">Keep artwork</a>
 </form>
 <?php art_footer(); ?>
