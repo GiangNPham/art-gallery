@@ -59,7 +59,7 @@ The scraper uses only saved HTML and local images in `scripts/scraping/saved_pag
 
 `scripts/scraping/scraper.php` detects artists from saved source URLs and extracts **five valid paintings per artist**. It generates `scripts/scraping/output/results.json` and `import.sql`. Its `--import` option backs up the affected tables and imports into the configured database, reusing matching records and preserving existing nonempty metadata. Incomplete required inputs block import.
 
-Preview extracted results at **http://localhost/artwork/scripts/scraping/preview.php**. The preview displays generated data; it does not run the scraper. Refresh the collection after importing. Artist profiles retrieve imported information from MySQL.
+Review extracted data in `scripts/scraping/output/results.json`. Refresh the collection after importing. Artist profiles retrieve imported information from MySQL.
 
 ## Suggested Demonstration
 
@@ -67,7 +67,7 @@ Preview extracted results at **http://localhost/artwork/scripts/scraping/preview
 2. Open a painting, then select its artist name to view the artist profile.
 3. Search for Le Pho or Tran Van Can on Artists; compare the profile link with the painting-count filter link.
 4. As an administrator, demonstrate artwork editing and a protected deletion using temporary records.
-5. Show the saved WikiArt inputs, extraction preview and import results, including duplicate prevention.
+5. Show the saved WikiArt inputs, extracted JSON and import results, including duplicate prevention.
 
 ## Project Organization
 
